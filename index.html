@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1221">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="소아 P/E">
+<title>소아 진찰평가 완전정복 (2세 P/E)</title>
+<style>
+  :root{
+    --bg:#0f1221; --card:#181c30; --card2:#1f2440; --ink:#e8eaf2; --dim:#9aa0bf;
+    --line:#2a3050; --accent:#7aa2ff; --good:#48d597; --warn:#ffcf6b; --pink:#ff8fb1;
+    --do:#7aa2ff; --tech:#ffb86b; --say:#48d597; --why:#c89bff; --norm:#6bd6ff; --q:#ff8fb1;
+    --dz:#ff7a7a; --look:#ffd166; --age:#8be9c0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    line-height:1.78;font-size:16px;-webkit-text-size-adjust:100%}
+  a{color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 120px}
+  header.hero{padding:30px 16px 18px;text-align:center;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#141830,#0f1221)}
+  header.hero h1{margin:0 0 6px;font-size:24px}
+  header.hero p{margin:2px 0;color:var(--dim);font-size:14px}
+  .badge{display:inline-block;background:var(--card2);border:1px solid var(--line);
+    border-radius:999px;padding:3px 12px;font-size:12px;color:var(--dim);margin-top:8px}
+
+  .toolbar{position:sticky;top:0;z-index:30;background:rgba(15,18,33,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
+  .toolbar .row{max-width:880px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #search{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);
+    color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px}
+  .btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:8px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .btn.active{background:var(--accent);color:#0b0e1c;border-color:var(--accent);font-weight:700}
+  .btn.study.active{background:var(--dz);border-color:var(--dz);color:#1a0808}
+  .progressbar{height:6px;background:var(--card);border-radius:999px;overflow:hidden;margin-top:8px;
+    max-width:880px;margin-left:auto;margin-right:auto}
+  .progressbar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--accent));transition:width .3s}
+  .pcount{max-width:880px;margin:4px auto 0;font-size:12px;color:var(--dim);text-align:right}
+
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin:18px 0}
+  section.block h2{margin:0 0 10px;font-size:19px;color:var(--accent)}
+  section.block h3{margin:16px 0 6px;font-size:16px;color:var(--warn)}
+  .lead{color:var(--dim);font-size:14.5px}
+  ul{margin:6px 0 6px;padding-left:20px}
+  li{margin:5px 0}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;
+    border:1px solid var(--line);color:var(--dim);margin-right:5px}
+  .pos-lie{color:#6bd6ff;border-color:#27506b}
+  .pos-sit{color:#ffcf6b;border-color:#6b5a27}
+  .pos-stand{color:#ff8fb1;border-color:#6b2740}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--card2);color:var(--ink)}
+  .principle{background:var(--card2);border-left:4px solid var(--accent);border-radius:8px;
+    padding:10px 14px;margin:8px 0}
+
+  /* 용어 사전 */
+  .gloss{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  .gitem{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .gitem b{color:var(--warn)}
+  .gitem .full{color:var(--accent);font-size:13px}
+
+  .stepnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+  .stepnav a{font-size:12px;color:var(--dim);text-decoration:none;background:var(--card);
+    border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+  .stepnav a:hover{color:var(--ink)}
+
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+  .step.done{border-color:#2f5d49;background:#152318}
+  .step > .head{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none}
+  .step .num{flex:none;width:30px;height:30px;border-radius:8px;background:var(--card2);
+    border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}
+  .step .ttl{flex:1;font-weight:700;font-size:16px}
+  .step .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px;margin-top:1px}
+  .chk{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);
+    background:transparent;cursor:pointer;display:grid;place-items:center;font-size:14px;color:var(--good)}
+  .chk.on{background:#163a2a;border-color:var(--good)}
+  .caret{flex:none;color:var(--dim);transition:transform .2s;font-size:13px}
+  .step.open .caret{transform:rotate(90deg)}
+  .step .body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+  .step.open .body{display:block}
+
+  .fld{margin:12px 0 0;border-radius:10px;padding:10px 12px;background:var(--card2);border:1px solid var(--line)}
+  .fld h4{margin:0 0 5px;font-size:13.5px;display:flex;align-items:center;gap:7px;letter-spacing:.3px}
+  .fld.do h4{color:var(--do)} .fld.tech h4{color:var(--tech)} .fld.say h4{color:var(--say)}
+  .fld.why h4{color:var(--why)} .fld.norm h4{color:var(--norm)} .fld.q h4{color:var(--q)}
+  .fld ul{margin:2px 0;padding-left:18px}
+  .fld .say-line{background:#10231a;border-left:3px solid var(--say);padding:6px 10px;border-radius:6px;
+    margin:5px 0;font-size:14.5px}
+  .term{color:var(--warn);font-weight:600}
+  .qa{margin:9px 0}
+  .qa .qq{color:var(--pink);font-weight:600}
+  .qa .aa{color:var(--ink);font-size:14px}
+  .variant{background:#241b10;border:1px dashed #6b5a27;border-radius:8px;padding:8px 11px;margin:10px 0;font-size:13.5px;color:#ffd98a}
+
+  .study{margin:14px 0 2px;border:1px solid #3a2a4a;border-radius:12px;overflow:hidden;background:#1b1530}
+  .study-head{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;
+    padding:10px 12px;font-weight:700;font-size:14px;color:#d7b3ff;background:#22183a}
+  .study-head .sc{margin-left:auto;transition:transform .2s;font-size:12px;color:#a98fd6}
+  .study.open .study-head .sc{transform:rotate(90deg)}
+  .study-body{display:none;padding:4px 12px 12px}
+  .study.open .study-body{display:block}
+  .sfld{margin:10px 0 0;border-radius:9px;padding:9px 11px;border:1px solid var(--line)}
+  .sfld.dz{background:#2a1414;border-left:3px solid var(--dz)}
+  .sfld.look{background:#2a2510;border-left:3px solid var(--look)}
+  .sfld.age{background:#0f2a22;border-left:3px solid var(--age)}
+  .sfld h5{margin:0 0 5px;font-size:13px}
+  .sfld.dz h5{color:var(--dz)} .sfld.look h5{color:var(--look)} .sfld.age h5{color:var(--age)}
+  .sfld ul{padding-left:18px;margin:3px 0}
+  .sfld li{font-size:14px}
+
+  body.rehearse .fld.why, body.rehearse .fld.norm, body.rehearse .fld.q, body.rehearse .fld.tech,
+  body.rehearse .study, body.rehearse .variant, body.rehearse #pR{display:none}
+  body.rehearse .step .body{display:block}
+  body.rehearse .step .caret{opacity:.3}
+
+  .foot{color:var(--dim);font-size:12.5px;text-align:center;margin-top:30px}
+  .tip{font-size:12.5px;color:var(--dim)}
+  details.qbox{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+  details.qbox summary{cursor:pointer;color:var(--pink);font-weight:600}
+  .mnem{background:var(--card2);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:14px}
+  .mnem b{color:var(--warn)}
+  .refnote{font-size:12px;color:var(--dim);margin-top:2px}
+
+  /* ── 탭 바 ── */
+  .tabbar{display:flex;gap:6px;padding:10px 16px 0;max-width:880px;margin:0 auto}
+  .tabbar button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:10px 10px 0 0;
+    padding:8px 14px;font-size:13px;cursor:pointer;border-bottom:none;transition:color .15s,background .15s}
+  .tabbar button.active{background:var(--card2);color:var(--ink);border-color:var(--accent);border-bottom:2px solid var(--card2)}
+  .tab-panel{display:none}.tab-panel.active{display:block}
+  .tab-wrap{background:var(--card2);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:2px 0 0;margin:0 0 12px}
+
+  /* ── 카드 뷰 하단 네비 ── */
+  #card-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;
+    background:rgba(15,18,33,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+    padding:10px 16px;display:none}
+  #card-nav .cnrow{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:8px}
+  #card-nav .nbtn{background:var(--card2);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:8px 16px;font-size:14px;cursor:pointer;white-space:nowrap}
+  #card-nav .nbtn:disabled{opacity:.35;cursor:default}
+  #card-nav select{flex:1;background:var(--card);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:8px 10px;font-size:13px}
+  #card-nav .ndots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:200px}
+  #card-nav .dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .15s}
+  #card-nav .dot.cur{background:var(--accent)}
+  #card-nav .dot.done-dot{background:var(--good)}
+
+  /* 카드 뷰 활성 시 단일 카드 */
+  body.cardview .step{display:none}
+  body.cardview .step.cur-card{display:block}
+  body.cardview .stepnav{display:none}
+  body.cardview #card-nav{display:block}
+  /* 카드 뷰 고정 */
+  body.cardview{overflow:hidden;height:100vh}
+  body.cardview .tabbar{position:fixed;top:0;left:0;right:0;z-index:36;background:rgba(15,18,33,.96);backdrop-filter:blur(8px)}
+  body.cardview .toolbar{position:fixed;top:var(--cv-tab-h,48px);left:0;right:0;z-index:35}
+  body.cardview .wrap{
+    position:fixed;top:var(--cv-head-h,125px);bottom:88px;
+    left:0;right:0;overflow-y:auto;
+    max-width:none;padding:8px 16px 16px
+  }
+
+  /* ── 심화 박스형 (dz-item) ── */
+  .dz-item{background:#251320;border:1px solid #4a2a3a;border-left:4px solid var(--dz);
+    border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px;line-height:1.75}
+  .dz-item.urgent{border-left-color:#ff4d4d;background:#2e1010}
+  .look-block{background:#221d0e;border:1px solid #4a4020;border-left:4px solid var(--look);
+    border-radius:10px;padding:10px 13px;margin:10px 0;font-size:14px;line-height:1.75}
+  .age-block{background:#0d2018;border:1px solid #1a4030;border-left:4px solid var(--age);
+    border-radius:10px;padding:10px 13px;margin:10px 0;font-size:14px;line-height:1.75}
+  .sfld-head{font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:6px;opacity:.8}
+  .dz-item .sfld-head{color:var(--dz)}
+  .look-block .sfld-head{color:var(--look)}
+  .age-block .sfld-head{color:var(--age)}
+
+  /* ── 용어 팝업 ── */
+  .term{color:var(--warn);font-weight:600;border-bottom:1.5px dotted var(--warn);cursor:pointer}
+  #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:98}
+  #kpop{position:fixed;bottom:0;left:0;right:0;max-height:72vh;overflow-y:auto;
+    background:var(--card);border-top:2px solid var(--accent);border-radius:18px 18px 0 0;
+    padding:20px 20px 30px;z-index:99;transform:translateY(100%);transition:transform .28s ease}
+  #kpop.open{transform:translateY(0)}
+  #overlay.open{display:block}
+  #kpop-close{float:right;background:var(--card2);border:1px solid var(--line);color:var(--dim);
+    border-radius:8px;padding:4px 12px;font-size:13px;cursor:pointer;margin-bottom:4px}
+  #kpop h3{margin:0 0 10px;font-size:18px;color:var(--accent)}
+  #kpop .kbody{font-size:14.5px;line-height:1.8;color:var(--ink)}
+  #kpop table{margin-top:10px}
+  /* 팝업 표가 좁은 화면을 넘치면 가로 스크롤 (자르지 않음) */
+  #kpop .kbody table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}
+  #kpop{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+
+  /* ── 이미지 ── */
+  .med-img{max-width:100%;border-radius:10px;margin:10px 0;display:block;border:1px solid var(--line)}
+  .img-cap{font-size:12px;color:var(--dim);margin:-4px 0 8px}
+
+  /* ── 본문 표도 좁은 화면에서 가로 스크롤 ── */
+  .block table,.step table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+
+  /* ── 좁은 폰 화면 (~480px) ── */
+  @media (max-width:480px){
+    body{font-size:15.5px}
+    header.hero{padding:22px 14px 14px}
+    header.hero h1{font-size:21px}
+    .toolbar .row{gap:6px}
+    .toolbar .btn{padding:7px 10px;font-size:13px}
+    #search{font-size:14px;padding:8px 10px}
+    .wrap{padding:0 12px 120px}
+    #kpop{padding:18px 16px;border-radius:16px 16px 0 0;max-height:80vh}
+    #kpop h3{font-size:16.5px}
+    #card-nav .nbtn{padding:10px 14px;font-size:15px}
+    /* 손가락 터치 영역 확보 */
+    .term{padding:1px 1px;touch-action:manipulation}
+  }
+  /* 홈화면 웹앱(주소창 없음)에서 상단 safe-area 확보 */
+  @supports(padding:max(0px)){
+    header.hero{padding-top:max(30px,env(safe-area-inset-top))}
+    body.cardview .tabbar{padding-top:max(10px,env(safe-area-inset-top))}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>🩺 소아 진찰평가 완전정복</h1>
+  <p>두 살 아기 마네킹을 진찰하는 실기 시험, 처음부터 끝까지</p>
+  <p>두 선배 자료(문진수·강희경)를 합쳤고, 따라 하는 법과 그 뒤에 숨은 공부까지 담았어요</p>
+  <span class="badge">하나도 몰라도 괜찮아요. 같이 차근차근 해봐요</span>
+</header>
+
+<!-- 탭 바 -->
+<div class="tabbar">
+  <button class="active" data-tab="t-steps">📋 단계 학습</button>
+  <button data-tab="t-overview">📖 개요</button>
+  <button data-tab="t-ref">📊 레퍼런스</button>
+  <button data-tab="t-gloss">🔤 용어사전</button>
+</div>
+
+<div class="toolbar">
+  <div class="row">
+    <input id="search" type="text" placeholder="🔎 찾아보기 (술기나 병 이름: 커프, 사시, 수두증, 심장 구멍...)">
+    <button class="btn" id="rehearseBtn" title="설명을 가리고, 할 일과 말할 대사만 보기">🎭 실전연습</button>
+    <button class="btn study" id="studyAllBtn" title="모든 카드의 깊은 공부 칸 펼치기">🔬 공부 펼치기</button>
+    <button class="btn" id="cardViewBtn">🃏 카드모드</button>
+    <button class="btn" id="openAllBtn">⬇︎ 모두 펼치기</button>
+    <button class="btn" id="resetBtn" title="외운 표시 지우기">↺ 진도</button>
+  </div>
+  <div class="progressbar"><i id="pfill"></i></div>
+  <div class="pcount" id="pcount">0 / 22 단계 완료</div>
+</div>
+
+<div class="wrap">
+<!-- ============ PART 0 ============ -->
+<section class="block" id="p0">
+  <h2>먼저 읽어요 · 이 시험이 뭐냐면요</h2>
+  <p>쉽게 말하면 이래요. 진짜 환자 대신 사람 모양 인형(마네킹)을 두 살짜리 아기 환자라고 생각하고, 머리부터 발끝까지 몸을 차례대로 살펴보는 거예요. 그러면서 "지금 저는 이걸 보고 있고, 결과는 이래서 정상입니다" 하고 입으로 계속 설명해요. 옆에서 교수님이 그걸 보고 점수를 매겨요.</p>
+
+  <p>이 시험을 보통 <b>진찰평가</b>, 또는 <b>P/E</b>라고 불러요. P/E는 영어 'Physical Examination'의 줄임말인데, 우리말로는 '신체진찰', 즉 몸을 직접 만지고 보고 들어서 살펴보는 일이에요.</p>
+
+  <h3>점수는 무엇으로 매길까요</h3>
+  <ul>
+    <li><b>순서</b> · 빠뜨리지 않고 자연스럽게 이어가는지 봐요. 사실 이게 제일 중요해요. 아는 게 많아도 중간에 자꾸 멈칫하면 점수가 깎이거든요.</li>
+    <li><b>손동작(술기)</b> · 손을 어디에 어떻게 대는지, 도구를 제대로 쓰는지 봐요. (카드의 ✋칸이 이걸 알려줘요.)</li>
+    <li><b>설명(멘트)</b> · 지금 뭘 하는지, 왜 정상인지 말로 풀어내는지 봐요. (카드의 🗣️칸이 그대로 말할 대사예요.)</li>
+    <li><b>질문</b> · 중간이나 끝에 "그럼 이게 비정상이면 무슨 병일까요?" 하고 물어봐요. (❓칸과 🔬칸이 대비예요.)</li>
+  </ul>
+
+  <h3>카드는 두 겹으로 되어 있어요</h3>
+  <div class="principle">
+    <b>겉면 (따라 하기)</b> · 평소에 보이는 칸이에요. 🎬할 일 → ✋손동작 → 🗣️대사 → 💡왜 하는지 → 📊정상 수치 → ❓예상 질문. 이 순서대로 따라 하면서 흐름을 외우면 돼요.<br><br>
+    <b>속면 (깊은 공부, 🔬)</b> · 카드 안에 접혀 있어요. 펼치면 <b>관련된 병 / 무엇을 봐야 하는지 / 나이대별로 뭐가 다른지</b>가 나와요. 교수님이 "정상이라는데, 만약 비정상이면?" 하고 물을 때를 대비하는 진짜 공부예요.
+  </div>
+
+  <h3>시작할 때 항상 하는 인사</h3>
+  <div class="principle">
+    무슨 진찰이든 시작은 똑같아요. ① 손을 소독하고 → ② "안녕하세요, 학생의사 OOO입니다. OO 환아 맞으실까요?" 하고 나를 소개하고 → ③ 보호자에게 "오늘 아이 몸을 전체적으로 살펴보겠습니다" 하고 목적을 말한 뒤 → ④ 생식기나 항문을 볼 때는 그 직전에 다시 한 번 "여기를 봐도 될까요?" 하고 따로 동의를 구해요.
+  </div>
+  <p class="tip">이번 시험의 교수님은 위 두 선배 자료의 교수님이 아니라 또 다른 분이에요. 그래서 특정 자료를 통째로 외우기보다, 바로 아래 '세 가지 원칙'을 이해하는 게 훨씬 안전해요. 원칙만 알면 순서가 조금 달라도 당황하지 않아요.</p>
+</section>
+
+<!-- ============ 용어 사전 ============ -->
+<section class="block" id="gloss">
+  <h2>📖 줄임말·용어 사전 <span class="pill" style="color:var(--age);border-color:#1f5a47">먼저 읽고 시작</span></h2>
+  <p class="lead">병원에서는 영어 줄임말을 많이 써요. 처음 보면 외계어 같지만, 한 번 풀어서 알아두면 아래 내용이 훨씬 쉬워져요. 자주 나오는 것만 모았어요.</p>
+  <div class="gloss">
+    <div class="gitem"><b>P/E</b> <span class="full">Physical Examination</span> · 신체진찰. 몸을 직접 보고 만지고 들어서 살펴보는 일이에요.</div>
+    <div class="gitem"><b>OSCE</b> <span class="full">Objective Structured Clinical Examination</span> · 인형이나 모의 환자로 손기술을 직접 해 보이는 실기 시험을 말해요.</div>
+    <div class="gitem"><b>V/S</b> <span class="full">Vital Sign</span> · 활력징후. 살아있는 몸의 기본 신호 네 가지, 즉 혈압·호흡·맥박·체온이에요.</div>
+    <div class="gitem"><b>BP / HR / RR</b> <span class="full">Blood Pressure / Heart Rate / Respiratory Rate</span> · 차례로 혈압, 맥박수(심장이 1분에 뛰는 횟수), 호흡수(1분에 숨쉬는 횟수)예요.</div>
+    <div class="gitem"><b>CRT</b> <span class="full">Capillary Refill Time</span> · 모세혈관 재충혈 시간. 손톱을 꾹 눌렀다 떼면 하얘졌다가 다시 분홍색으로 돌아오는데, 그 돌아오는 시간이에요. 피가 잘 도는지 보는 거예요.</div>
+    <div class="gitem"><b>HEENT</b> <span class="full">Head·Eyes·Ears·Nose·Throat</span> · 머리·눈·귀·코·목(입·인후)을 한꺼번에 부르는 말이에요. 얼굴 쪽 기관들을 묶은 거죠.</div>
+    <div class="gitem"><b>CN</b> <span class="full">Cranial Nerve</span> · 뇌신경. 뇌에서 곧장 뻗어 나오는 12쌍의 신경으로, 눈·얼굴·혀 같은 머리 부위를 담당해요. (CN3 = 3번 뇌신경)</div>
+    <div class="gitem"><b>CVAT</b> <span class="full">CostoVertebral Angle Tenderness</span> · 늑골척추각 압통. 등 쪽 갈비뼈와 척추가 만나는 자리(콩팥이 있는 곳)를 두드렸을 때 아픈 것을 말해요.</div>
+    <div class="gitem"><b>DRE</b> <span class="full">Digital Rectal Examination</span> · 직장수지검사. 손가락(digit)을 항문으로 넣어 직장 안을 만져보는 검사예요.</div>
+    <div class="gitem"><b>DTR</b> <span class="full">Deep Tendon Reflex</span> · 심부건반사. 힘줄을 작은 망치로 톡 치면 근육이 저절로 움찔하는 반응이에요. 무릎 치면 다리가 튀는 그거예요.</div>
+    <div class="gitem"><b>UMN / LMN</b> <span class="full">Upper / Lower Motor Neuron</span> · 상위·하위 운동신경. 뇌·척수에서 내려오는 윗길(UMN)과, 거기서 근육까지 가는 아랫길(LMN)이에요. 어디가 고장 났는지로 병을 나눠요.</div>
+    <div class="gitem"><b>SCM</b> <span class="full">SternoCleidoMastoid</span> · 흉쇄유돌근. 귀 뒤에서 빗장뼈까지 비스듬히 내려오는 목의 큰 근육이에요. 고개를 돌릴 때 쓰여요.</div>
+    <div class="gitem"><b>ASD / VSD / PDA</b> <span class="full">심장에 흔한 선천 기형 세 가지</span> · 심방 사이 구멍(ASD), 심실 사이 구멍(VSD), 출생 후 닫혀야 할 혈관이 안 닫힌 것(PDA)이에요. 아기 심장 잡음의 흔한 원인이에요.</div>
+    <div class="gitem"><b>Tanner 단계</b> <span class="full">성성숙도 5단계</span> · 사춘기가 얼마나 진행됐는지를 1기(사춘기 전)부터 5기(어른)까지 나눈 기준이에요. 두 살은 당연히 1기예요.</div>
+    <div class="gitem"><b>그 밖에</b> <span class="full">병 이름 줄임말</span> · DDH(발달성 고관절 이형성), JIA(소아 특발성 관절염), SCFE(대퇴골두 골단분리증), RSV(아기 세기관지염 일으키는 바이러스), TOF(대표적 청색증 심장병), NF1(신경섬유종증 1형), FTT(성장부진), VUR(오줌이 거꾸로 올라가는 방광요관역류). 본문에 나올 때 다시 풀어 써둘게요.</div>
+  </div>
+</section>
+
+<!-- ============ PART 1 ============ -->
+<section class="block" id="p1">
+  <h2>큰 그림 · 어느 교수님이든 통하는 순서</h2>
+
+  <h3>두 선배 자료는 왜 순서가 다를까요</h3>
+  <p>같은 진찰인데도 두 자료의 순서가 꽤 달라요. 처음엔 헷갈리지만, 알고 보면 둘 다 아래 '세 가지 원칙'을 각자 다르게 적용한 것뿐이에요.</p>
+  <table>
+    <tr><th></th><th>문진수 선생님 자료</th><th>강희경 선생님 자료</th></tr>
+    <tr><td>흐름</td><td>머리에서 발까지 위에서 아래로. 얼굴 기관(HEENT)과 뇌신경을 앞쪽에서 봐요.</td><td>누워서 할 것(배·생식기·항문·신경)을 먼저 몰아서 하고, 그다음 앉혀서 가슴과 팔다리를 봐요. 얼굴 기관은 맨 마지막.</td></tr>
+    <tr><td>신경 검사</td><td>"빼고 해도 된다"고 하셨어요.</td><td>수막자극·UMN까지 포함해요.</td></tr>
+    <tr><td>귀(이경)</td><td>얼굴 보는 흐름 중에</td><td>아이가 제일 싫어해서 맨 마지막에</td></tr>
+  </table>
+
+  <h3>🧭 세 가지 원칙 (이것만 알면 끝이에요)</h3>
+  <div class="principle"><b>① 머리에서 발까지</b> · 위에서 아래로 내려가면 빠뜨릴 일이 줄어요. 기본 뼈대예요.</div>
+  <div class="principle"><b>② 자세는 되도록 적게 바꿔요</b> · 아기를 눕혔다 앉혔다 자꾸 뒤집으면 울고 시간도 까먹어요. 그래서 같은 자세에서 할 건 모아서 해요.</div>
+  <div class="principle"><b>③ 안 무서운 것부터, 무서운 것은 맨 마지막</b> · 귀에 기구를 넣거나(이경), 혀를 누르거나, 생식기·항문을 보는 건 아이가 싫어해요. 한 번 울면 그 뒤로 협조가 안 되니까, 조용히 들을 수 있는 것(청진)을 먼저 하고 싫어하는 건 뒤로 미뤄요.</div>
+
+  <h3>✅ 그래서 추천하는 순서예요</h3>
+  <table>
+    <tr><th>자세</th><th>단계</th></tr>
+    <tr><td><span class="pill pos-lie">누워서</span> 재고 살펴보기</td><td>1 전신 · 2 성장 · 3 활력징후 · 4 피부</td></tr>
+    <tr><td><span class="pill pos-sit">앉혀서</span> 머리·얼굴·가슴</td><td>5 머리 · 6 얼굴/뇌신경 · 7 눈 · 8 코 · 9 입 · 10 귀 · 11 목 · 12 폐 · 13 심장 · 14 CVAT</td></tr>
+    <tr><td><span class="pill pos-lie">다시 누워서</span> 배·생식기·신경</td><td>15 배 · 16 생식기 · 17 항문 · 18 수막자극 · 19 UMN</td></tr>
+    <tr><td><span class="pill pos-stand">서 있다 치고</span> 팔다리·반사</td><td>20 근골격 · 21 반사(DTR) · 22 소뇌</td></tr>
+  </table>
+  <div class="variant">⚠️ 이렇게 바꿔도 돼요 · ① 교수님이 신경 검사(18·19·22)를 빼라고 하면 그냥 건너뛰면 돼요. ② "귀는 맨 마지막"을 원하면 10번 중 이경만 22번 뒤로 옮겨요. ③ 강희경식으로 하고 싶으면 15~19번을 4번(피부) 바로 뒤로 당겨요. 내용은 그대로고 위치만 옮기는 거예요.</div>
+</section>
+
+<div class="stepnav" id="stepnav"></div>
+<div id="steps"></div>
+
+<!-- ============ PART R ============ -->
+<section class="block" id="pR">
+  <h2>나이대별 정리표 <span class="pill" style="color:var(--age);border-color:#1f5a47">한눈에 찾기</span></h2>
+  <p class="lead">"이 나이엔 뭐가 정상이지?" 하고 헷갈릴 때 찾아보는 표예요. 책마다 숫자가 조금씩 달라서 정확한 한 값보다 <b>대략의 범위</b>로 봐요.</p>
+
+  <h3>① 나이별 활력징후</h3>
+  <table>
+    <tr><th>나이</th><th>호흡수(1분)</th><th>맥박(1분)</th><th>수축기 혈압(위 숫자)</th></tr>
+    <tr><td>신생아</td><td>40~60</td><td>100~160 (약 140)</td><td>60~70</td></tr>
+    <tr><td>영아(돌 무렵)</td><td>24~30 (약 28)</td><td>100~150 (약 100)</td><td>80~95</td></tr>
+    <tr><td>유아(2~3세)</td><td>20~28 (약 25)</td><td>80~130 (약 85~100)</td><td>90~105</td></tr>
+    <tr><td>학령기(6~12세)</td><td>18~25</td><td>70~110</td><td>95~110</td></tr>
+    <tr><td>청소년</td><td>12~20</td><td>60~100</td><td>110~120</td></tr>
+  </table>
+  <p class="refnote">기억할 점 · 어릴수록 호흡과 맥박이 빠르고 혈압은 낮아요. 두 살 기준 정상은 호흡 26회, 맥박 90회, 혈압 90/60이에요.</p>
+
+  <h3>② 성장 (평균값 / 괄호는 하위 3% 경계)</h3>
+  <table>
+    <tr><th></th><th>출생</th><th>돌</th><th>2세</th><th>4세</th></tr>
+    <tr><td>몸무게(kg)</td><td>3.3 (2.6)</td><td>9.9 (8.0)</td><td>12.4 (10.1)</td><td>16.2 (13.3)</td></tr>
+    <tr><td>키(cm)</td><td>50 (45)</td><td>77 (71)</td><td>87 (80)</td><td>102 (94)</td></tr>
+    <tr><td>머리둘레(cm)</td><td>34 (32)</td><td>46 (43)</td><td>48 (45)</td><td>50 (47)</td></tr>
+  </table>
+  <p class="refnote">암산법 · 몸무게는 태어날 때 3.3kg에서 돌에 3배(약 10kg), 두 살에 4배(약 12kg)가 돼요. 키는 돌에 약 75cm, 네 살에 약 100cm(태어날 때의 2배)예요. '백분위수(percentile)'란 같은 또래 100명 중 몇 등인지를 뜻하는데, 3등에서 97등 사이면 정상이고, 자기 곡선을 따라 꾸준히 크는지가 더 중요해요.</p>
+
+  <h3>③ 발달 이정표 (이 나이엔 이걸 할 수 있어요)</h3>
+  <table>
+    <tr><th>나이</th><th>큰 움직임</th><th>손·말·사회성</th></tr>
+    <tr><td>2개월</td><td>엎드려 고개를 듦</td><td>사람 보고 방긋 웃음</td></tr>
+    <tr><td>4개월</td><td>목을 가눔, 뒤집기 시작</td><td>소리 내어 웃고 손을 모음</td></tr>
+    <tr><td>6개월</td><td>뒤집기 완성, 받쳐주면 앉음</td><td>옹알이, 낯가림 시작</td></tr>
+    <tr><td>9개월</td><td>혼자 앉고 기어다님</td><td>까꿍 놀이, 엄지·검지로 집기 시작</td></tr>
+    <tr><td>돌</td><td>잡고 서고 첫걸음</td><td>첫 단어 1~3개, 손 흔들어 빠이빠이</td></tr>
+    <tr><td>18개월</td><td>혼자 잘 걷고 계단을 기어오름</td><td>여러 단어, 몸의 부위를 가리킴</td></tr>
+    <tr><td><b>2세</b></td><td><b>뛰고, 두 발 모아 계단, 공 차기</b></td><td><b>두 단어를 붙여 말함, 단어 약 50개</b></td></tr>
+    <tr><td>3세</td><td>세발자전거, 한 발로 잠깐 섬</td><td>세 단어 문장, 이름과 나이를 말함</td></tr>
+    <tr><td>4세</td><td>한 발로 깡충, 계단 번갈아 오름</td><td>가위질, 사람 그림 그리기</td></tr>
+  </table>
+  <p class="refnote">바로 걱정해야 하는 신호 · 6개월에 목을 못 가눔, 돌에 잡고 서지 못함, 18개월에 단어가 하나도 없거나 걷지 못함, 두 살에 두 단어를 못 붙임, 그리고 무엇보다 <b>되던 것이 안 되는 퇴행</b>이에요.</p>
+
+  <h3>④ 원시반사 (아기 때만 있다가 사라지는 반사)</h3>
+  <table>
+    <tr><th>반사</th><th>사라지는 때</th><th>이상하면</th></tr>
+    <tr><td>모로반사(깜짝 놀라 팔 벌림)</td><td>4~6개월</td><td>오래 남으면 뇌 이상, 한쪽만 안 나오면 빗장뼈 골절이나 팔 신경 손상</td></tr>
+    <tr><td>손바닥 쥐기</td><td>5~6개월</td><td>오래 남으면 중추신경 이상</td></tr>
+    <tr><td>먹이찾기·빨기</td><td>4개월쯤(찾기)</td><td>없음</td></tr>
+    <tr><td>걸음마반사</td><td>2개월</td><td>없음</td></tr>
+    <tr><td>낙하산반사(떨어질 때 팔 뻗기)</td><td>9개월에 생겨 평생 유지</td><td>9개월 지나도 없으면 이상</td></tr>
+  </table>
+
+  <h3>⑤ 숫구멍·봉합과 이(치아)</h3>
+  <ul>
+    <li>숫구멍은 머리뼈가 아직 안 붙은 말랑한 틈이에요. 뒤쪽 숫구멍은 1~2개월에, 앞쪽 숫구멍은 9~18개월에 닫혀요. 그래서 두 살이면 이미 닫혀 있어야 정상이에요.</li>
+    <li>이는 보통 생후 6~10개월에 처음 나고, 두 살 반에서 세 살 사이에 젖니 20개가 다 나요. 영구치 중 첫 어금니는 여섯 살쯤 나와요.</li>
+  </ul>
+
+  <h3>⑥ 다리 모양의 변화 (다 정상 과정이에요)</h3>
+  <ul>
+    <li>태어나서 돌까지는 O자 다리(안쪽으로 휜 '내반슬')가 자연스러워요. 두 살쯤 곧아졌다가, 2~4세(특히 세 살)에는 반대로 X자 다리('외반슬')가 가장 심해지고, 여섯에서 일곱 살이 되면 어른처럼 곧아져요.</li>
+    <li>한쪽만 심하거나 점점 나빠지면 구루병이나 Blount병(다리뼈 성장판 이상) 같은 진짜 병을 의심해요.</li>
+  </ul>
+
+  <h3>⑦ Tanner 단계 (사춘기 진행 정도, 남아 기준)</h3>
+  <table>
+    <tr><th>단계</th><th>고환·음경</th><th>음모</th></tr>
+    <tr><td>1기 (사춘기 전)</td><td>고환 4mL 미만(작음)</td><td>없음</td></tr>
+    <tr><td>2기 (사춘기 시작)</td><td>고환이 커지기 시작(약 9~11세)</td><td>가늘게 나기 시작</td></tr>
+    <tr><td>3~4기</td><td>음경이 길고 굵어짐</td><td>많아지고 진해짐</td></tr>
+    <tr><td>5기 (어른)</td><td>어른 모양</td><td>어른 모양</td></tr>
+  </table>
+  <p class="refnote">여자아이는 가슴 발육(약 8~10세)이 사춘기 첫 신호이고, 초경은 보통 그보다 좀 뒤예요. 남자아이의 첫 신호는 고환이 커지는 거예요. 여 8세·남 9세보다 빨리 사춘기가 오면 '성조숙증'이라고 해요.</p>
+
+  <h3>⑧ 나이에 따라 정상이 달라지는 신경 소견</h3>
+  <ul>
+    <li><b>바빈스키 반사</b>(발바닥을 긁으면 엄지발가락이 위로 젖혀지는 것)는 1~2세까지는 나타나도 정상이에요. 그 뒤에 나오면 신경 이상을 의심해요.</li>
+    <li><b>크보스텍 징후</b>(뺨을 톡 치면 입꼬리가 씰룩이는 것)는 1개월 미만이나 5세 이상에서는 정상일 수 있고, 그 사이 나이에 나오면 혈중 칼슘이 낮다는 신호예요.</li>
+    <li><b>사시</b>(두 눈이 같은 곳을 못 봄)는 생후 6개월까지는 가끔 있어도 괜찮지만, 그 뒤까지 계속되면 안과에 가야 해요.</li>
+  </ul>
+
+  <h3>⑨ 정상이라도 만져질 수 있는 한계</h3>
+  <ul>
+    <li>간은 아기 때 갈비뼈 아래로 1~2cm, 유아는 1cm 정도 만져지는 건 정상이에요. 비장은 아기 때 끝부분이 살짝 만져질 수 있고, 그보다 많이 만져지면 커진 거예요.</li>
+    <li>목이나 사타구니에 1cm 이하의 작은 림프절은 정상으로도 만져져요. 콩팥은 보통 만져지지 않아요.</li>
+  </ul>
+</section>
+
+<p class="foot">기훈을 위해 만들었어요 · 두 선배 자료를 합치고 교과서 내용을 더했어요<br>
+<span class="tip">외운 표시와 모드는 이 기기에 저장돼요. 숫자는 책마다 조금 다를 수 있어 범위로 적었어요.</span></p>
+</div>
+
+<!-- 용어 팝업 -->
+<div id="overlay"></div>
+<div id="kpop">
+  <button id="kpop-close">닫기</button>
+  <h3 id="kpop-title"></h3>
+  <div class="kbody" id="kpop-body"></div>
+</div>
+
+<!-- 카드 뷰 하단 네비 -->
+<div id="card-nav">
+  <div class="cnrow">
+    <button class="nbtn" id="cn-prev">◀ 이전</button>
+    <select id="cn-sel"></select>
+    <button class="nbtn" id="cn-next">다음 ▶</button>
+  </div>
+  <div class="cnrow" style="margin-top:6px;justify-content:center">
+    <div id="cn-dots" class="ndots"></div>
+  </div>
+</div>
+
+<script>
+/* ====================== 데이터 ====================== */
+const POS={lie:'<span class="pill pos-lie">누워서</span>',sit:'<span class="pill pos-sit">앉혀서</span>',stand:'<span class="pill pos-stand">서 있다 치고</span>'};
+
+const STEPS=[
+{n:1,id:'s1',pos:'lie',title:'전신 상태',sub:'멀리서 봤을 때 이 아이가 얼마나 아파 보이는지',
+ do:[`만지기 전에, 아이의 전체 모습을 눈으로 쭉 훑어봐요.`,`보호자와 아이가 어떻게 지내는지(잘 안기는지, 눈을 맞추는지) 살펴봐요.`],
+ tech:[`손을 대지 않고 눈으로만 봐요. 사실 진찰은 방에 들어선 순간부터 시작돼요.`],
+ say:[`먼저 전신 상태를 보겠습니다.`,`아파 보이지 않고, 의식이 또렷하며, 영양 상태도 좋아 보입니다.`,`보호자와의 관계도 원활해서 사회성도 정상으로 보입니다.`],
+ why:[`이 단계는 "이 아이가 지금 얼마나 아픈가"를 한눈에 잡는 거예요. 많이 아픈 아이는 축 처지거나, 안기지도 못하거나, 살이 빠져 보여요.`,`'의식이 또렷하다'는 건 눈을 잘 맞추고 부르면 반응한다는 뜻이고, '사회성'은 보호자에게 안기고 눈을 맞추는지를 보는 거예요. 두 살이면 이게 정상 발달이거든요.`],
+ norm:[`아파 보이지 않고, 의식이 또렷하고, 영양이 좋고, 보호자와 애착이 정상이면 통과예요.`],
+ q:[{q:'전신 상태에서 무엇을 보나요?',a:'급하게 아픈 기색, 의식, 영양 상태, 그리고 발달과 사회성을 만지기 전에 눈으로 봐요.'}],
+ study:{
+  dz:[`아이가 축 처지고 반응이 둔하면(이걸 '기면'이라고 해요) 온몸에 퍼진 감염인 패혈증, 뇌를 싸는 막의 염증인 수막염, 물이 부족한 탈수, 또는 쇼크나 저혈당 같은 위험한 상태일 수 있어요.`,`아무리 달래도 안 그치고 보채면 수막염, 중이염, 또는 장이 겹쳐 막히는 장중첩증(배가 아픈 병)을 의심해요.`,`눈을 안 맞추고 표정·사회성이 없으면 자폐스펙트럼, 전반적 발달지연, 또는 잘 안 들리거나 안 보이는 경우를 생각해요.`,`살이 빠지고 야위면 만성 병, 영양 흡수가 안 되는 병, 혹은 돌봄을 못 받은 경우(성장부진, FTT = Failure To Thrive)일 수 있어요. 반대로 너무 통통하면 비만이나 호르몬 문제를 봐요.`,`자세도 단서가 돼요. 등을 활처럼 뒤로 젖히면 수막염이나 파상풍을, 개구리처럼 팔다리를 축 늘어뜨리면 근육에 힘이 없는 상태(저긴장)를 의심해요.`],
+  look:[`제일 중요한 건 '많이 아파 보이는가(toxic)' 대 '괜찮아 보이는가'예요. 활동성, 눈맞춤, 달랬을 때 반응, 울음소리(너무 가늘거나 약한 울음은 위험)로 판단해요.`,`숨쉬기 힘들어하는 신호(빠른 호흡, 갈비뼈 사이가 들어감, 끙끙대는 소리), 입술이 파란 청색증, 창백함이 있는지 봐요.`,`물이 부족한 신호(눈이 쑥 들어감, 입술이 마름, 처짐)도 함께 봐요.`,`정말 위험한 신호는 축 늘어져 잘 안 깨거나, 표정이 없거나, 피부가 잿빛인 경우예요. 이건 응급이에요.`],
+  age:[`신생아는 증상이 뚜렷하지 않아요. 그냥 안 먹거나 축 처지는 것만으로도 심각한 감염의 유일한 신호일 수 있어요.`,`아기(영아)는 6~9개월쯤 낯을 가리고 엄마와 떨어지기 싫어하는데, 이건 정상적인 사회성 발달이에요.`,`두 살(유아)은 보호자에게 매달리면서도 호기심으로 주변을 살펴봐요. 처음 보는 의사를 경계하는 건 당연해요.`,`학령기 아이는 지시를 알아듣고 협조하며, 직접 물어보면 대답도 할 수 있어요.`]}},
+
+{n:2,id:'s2',pos:'lie',title:'성장 (몸무게·키·머리둘레)',sub:'재서 또래 평균과 비교하기',
+ do:[`몸무게를 재고, 키를 재고, 머리둘레를 잰 다음, 성장곡선(또래 평균 그래프)에 점을 찍어 비교해요.`],
+ tech:[`몸무게는 옷을 다 벗기고 재요(기저귀 무게도 오차가 되거든요).`,`키는 두 살 이상이라 서서 재는데, 뒤꿈치·어깨(견갑골)·뒤통수 세 군데가 벽에 닿게 해요.`,`머리둘레는 줄자를 이마 앞 튀어나온 곳과 뒤통수 가장 튀어나온 곳을 지나도록, 가장 큰 둘레로 감아요.`],
+ say:[`다음으로 성장 상태를 보겠습니다.`,`몸무게는 옷을 다 벗고 재겠습니다. 약 10~15kg으로 정상입니다.`,`키는 두 살 이상이라 서서, 뒤꿈치·견갑골·뒤통수가 닿게 재겠습니다. 약 80~95cm입니다.`,`머리둘레는 가장 큰 둘레로 재겠습니다. 약 46~50cm입니다.`,`성장곡선에 넣어 보니 키와 몸무게, 머리둘레 모두 정상 범위입니다.`],
+ why:[`아이는 "잘 자라고 있느냐"가 건강의 핵심이라 키·몸무게·머리둘레 세 가지를 꼭 재요.`,`그중 머리둘레는 뇌가 잘 자라는지를 보여줘요. 너무 크면 머릿속에 물이 차는 수두증을, 너무 작으면 뇌가 덜 자란 소두증을 의심해요.`,`'성장곡선'은 또래 100명 중 내 등수를 보여주는 그래프예요. 3등에서 97등 사이면 정상이고, 한 번의 숫자보다 자기 곡선을 따라 꾸준히 크는지가 더 중요해요.`],
+ norm:[`두 살 평균은 몸무게 약 12kg, 키 약 87cm, 머리둘레 약 48cm예요. 세 가지가 정상 등수 안에 있으면 돼요.`],
+ q:[{q:'머리둘레는 어디를 지나게 재나요?',a:'이마 앞 결절과 뒤통수 결절을 지나는 가장 큰 둘레로 재요.'},{q:'두 살 키는 왜 서서 재나요?',a:'두 살 이상은 서서, 두 살 미만 아기는 누워서 재요.'}],
+ study:{
+  dz:[`머리둘레가 너무 크면 수두증(머릿속에 물), 출혈, 또는 그냥 집안 내력으로 머리가 큰 경우를 봐요. 숫구멍까지 빵빵하면 뇌 압력이 높다는 신호예요.`,`머리둘레가 너무 작으면 엄마 배 속에서 걸린 감염(TORCH라고 불러요), 또는 뇌가 덜 자란 경우를 의심해요.`,`키가 안 크면 성장호르몬 부족, 갑상선기능저하, 터너증후군(여자아이 염색체 이상), 만성 병, 또는 구루병을 생각해요.`,`몸무게가 안 늘고 성장이 처지면(성장부진, FTT) 잘 못 먹거나, 영양 흡수가 안 되거나(셀리악병·낭성섬유증), 만성 감염이 있는 경우예요.`,`살이 너무 찌면 대부분은 단순 비만이지만, 키까지 작으면 갑상선·쿠싱·프라더윌리증후군 같은 호르몬 병을 의심해요.`,`한 번의 값보다, 잘 크던 곡선이 갑자기 꺾여 떨어지거나 치솟는 게 더 중요한 경고예요.`],
+  look:[`키·몸무게·머리둘레 각각의 등수, 그리고 서로의 비율(저체중인지 비만인지)을 봐요.`,`예전에 잰 값과 비교해 자라는 속도와 곡선의 흐름을 봐요.`,`부모 키로 이 아이가 클 수 있는 키의 범위를 가늠해요.`,`머리둘레는 특히 아기 때 매번 추적해요. 갑자기 커져도, 멈춰도 위험하거든요.`],
+  age:[`몸무게는 돌에 태어날 때의 3배, 두 살에 4배가 돼요. 키는 네 살에 태어날 때의 2배가 돼요.`,`두 살까지는 머리둘레가 가슴둘레보다 큰 게 정상이에요(그 뒤엔 반대가 돼요).`,`성장은 아기 때 가장 빠르고 점점 느려지다가, 사춘기에 다시 쑥 크는 시기가 와요.`,`두 살 전후로 자기 성장 곡선의 줄을 새로 잡는 건 정상일 수 있어요.`]}},
+
+{n:3,id:'s3',pos:'lie',title:'활력징후 (V/S)',sub:'혈압·호흡·맥박·체온, 살아있는 몸의 기본 신호',
+ do:[`아이가 안정된 걸 확인한 뒤, 혈압 → 호흡수 → 맥박 → 체온 순으로 재요.`],
+ tech:[`혈압은 팔에 두르는 띠(커프)를 잘 골라야 해요. 너비가 팔 둘레의 40%, 길이가 80% 이상 감기는 것 중 가장 작은 걸 써요. 소아용은 보통 초록색이에요. 팔 안쪽 동맥 위에 청진기의 종 모양 면을 대고, 두 번 재서 평균을 내요.`,`호흡수는 1분 동안 가슴과 배가 오르내리는 횟수를 세요(아이가 의식하지 않게).`,`맥박은 팔 안쪽 동맥(상완맥, 팔꿈치 안쪽)에서 1분간 세요.`,`체온은 체온계를 겨드랑이에 끼우고 팔을 모아요.`],
+ say:[`아이가 안정된 상태입니다. 활력징후를 측정하겠습니다.`,`혈압은 알맞은 커프로 종 모양 면을 대고 두 번 재서 평균 90/60으로 정상입니다.`,`호흡수는 1분에 26회, 맥박은 90회로 정상입니다.`,`체온은 항문이 가장 정확하나 시간이 걸리고 불편해서 겨드랑이로 재겠습니다.`],
+ why:[`혈압 재는 원리(코로트코프 원리)는 이래요. 띠로 동맥을 꽉 막았다가 천천히 풀면, 피가 다시 흐르며 소리가 나기 시작해요. 그 소리가 처음 들리는 압력이 위 혈압, 사라지는 압력이 아래 혈압이에요. 소리가 작아서 종 모양 면으로 들어요.`,`아이는 어릴수록 몸의 대사가 빨라서 호흡과 맥박이 빨라요. 그래서 나이별 정상 숫자를 외워야 해요.`,`체온은 정확도가 항문, 입, 겨드랑이 순인데도 겨드랑이로 재는 건 아이의 편안함과 안전이 더 중요해서예요. 항문 체온이 겨드랑이보다 0.6~1도 높아요.`],
+ norm:[`두 살은 혈압 90/60, 호흡 26회, 맥박 90회가 정상이에요. (참고로 갓난아기는 호흡 40·맥박 140, 돌은 28·100이에요.)`],
+ q:[{q:'커프가 너무 작으면 어떻게 되나요?',a:'혈압이 실제보다 높게 측정돼요.'},{q:'왜 종 모양 면으로 듣나요?',a:'혈압 소리는 낮은 소리라 종 모양 면이 더 잘 잡아요.'}],
+ study:{
+  dz:[`호흡이 빠르면(빈호흡) 폐렴, 아기 세기관지염, 천식, 몸이 산성으로 기울 때의 보상, 심부전, 또는 그냥 열 때문일 수 있어요.`,`맥박이 빠르면(빈맥) 열, 탈수, 빈혈, 통증, 쇼크, 심장 근육 염증, 또는 아주 빠르면 발작성 빈맥(SVT)을 봐요.`,`맥박이 느리면(서맥) 아기에서는 산소가 부족하다는 위험 신호이고, 뇌 압력이 높거나 심장 전기 신호에 문제가 있을 때도 그래요.`,`혈압이 높은 건 소아에선 드문데, 콩팥 병, 콩팥 동맥이 좁아진 것, 대동맥이 좁아진 것(대동맥축착), 호르몬 병을 의심해요. 반대로 혈압이 떨어지면 쇼크인데, 아이는 끝까지 버티다 갑자기 무너지므로 늦은 신호예요.`,`다리 동맥(대퇴맥)이 약하고 팔다리 혈압 차이가 나면 대동맥축착을 의심해요.`],
+  look:[`정상 숫자는 나이마다 다르니 꼭 나이를 대입해요(위 정리표 ① 참고).`,`위·아래 혈압의 차이(맥압)도 봐요. 너무 넓으면 PDA나 판막 새는 병, 너무 좁으면 쇼크를 의심해요.`,`산소포화도, 손발의 따뜻함, 말초 맥박으로 피가 잘 도는지 봐요.`,`혈압은 네 팔다리 다 재보면 대동맥축착을 걸러낼 수 있고, 안정된 상태에서 두 번 재 평균을 내요.`],
+  age:[`호흡은 신생아 40~60에서 시작해 점점 느려져 청소년은 12~20이에요.`,`맥박도 신생아 약 140에서 시작해 학령기엔 약 80, 청소년은 60~100이 돼요.`,`혈압은 나이 들수록 올라가요. 대략 '90 + 나이×2'로 어림하면 두 살은 약 94 정도예요.`,`아이는 혈압이 끝까지 버티다 갑자기 떨어지므로, 빠른 맥박과 피가 잘 안 도는 신호가 쇼크를 더 빨리 알려줘요.`]}},
+
+{n:4,id:'s4',pos:'lie',title:'피부',sub:'온몸의 거울. 여덟 가지를 차례로 봐요',
+ do:[`온몸의 피부를 위에서 아래로 훑으면서 여덟 가지를 차례로 확인해요.`],
+ tech:[`피부 긴장도는 배 피부를 살짝 꼬집었다 놓아 빨리 돌아오는지 봐요.`,`함요부종(누르면 자국이 남는 부기)은 정강이 앞을 몇 초 꾹 눌렀다 떼서 자국이 남는지 봐요.`,`모세혈관 재충혈(CRT)은 손톱을 5초 누르고 떼서, 3초 안에 분홍색으로 돌아오는지 봐요.`,`청색증은 입술과 손톱에서, 황달은 흰자(공막)에서, 카로틴혈증은 손바닥·발바닥에서 봐요.`],
+ say:[`이제 피부를 보겠습니다.`,`발진이나 출혈점, 멍 같은 피부 병변이 없습니다.`,`입술·손톱에 청색증, 흰자에 황달 소견이 없습니다.`,`배 피부를 꼬집어 본 긴장도가 정상이고, 정강이를 눌러도 부종이 없습니다.`,`카페오레 반점이나 카로틴혈증이 없고, 손톱을 눌렀다 떼니 3초 안에 색이 돌아와 정상입니다.`],
+ why:[`피부는 몸 전체 상태를 비추는 거울이에요. 긴장도가 떨어지면 탈수, 누르면 자국 남는 부기는 콩팥·심장·단백질 문제, 모세혈관 색이 3초 넘게 안 돌아오면 피가 잘 안 돈다는 뜻(탈수·쇼크)이에요.`,`'카페오레 반점'은 커피우유색 반점인데, 몇 개는 정상이지만 여섯 개 넘게 많거나 겨드랑이에 주근깨가 있으면 신경섬유종증 1형(NF1)을 의심해요. '카로틴혈증'은 당근 같은 걸 많이 먹어 손발바닥만 노래지는 건데, 황달과 달리 흰자는 멀쩡해요.`],
+ norm:[`병변·청색증·황달·부종·카페오레 반점·카로틴혈증이 없고, 긴장도와 모세혈관 색이 정상이면 돼요.`],
+ q:[{q:'황달과 카로틴혈증은 어떻게 구별하나요?',a:'황달은 흰자까지 노래지고, 카로틴혈증은 흰자는 멀쩡하고 손발바닥만 노래져요.'},{q:'모세혈관 재충혈 정상 기준은요?',a:'3초 안에 색이 돌아오면 정상이에요.'}],
+ study:{
+  dz:[`발진 중에서도 눌러도 안 사라지는 빨간 점(점상출혈)이나 자색 반점은 위험해요. 수막알균 감염, 혈소판이 적은 ITP, 혈관에 염증이 생기는 HSP, 백혈병을 의심하는 응급 신호거든요.`,`눌러서 사라지는 오톨도톨한 발진은 보통 홍역·풍진·돌발진 같은 바이러스 병이나 약물 반응이에요.`,`청색증(파래짐)이 혀와 입술에 오면(중심청색증) 심장이나 폐의 병을, 손끝만 파래지면(말초청색증) 추위나 순환 문제를 봐요.`,`황달(노래짐)은 갓난아기에선 흔한 생리적 황달일 수 있지만, 태어난 지 하루 안에 생기거나 색이 진하면 담도가 막힌 병 등을 의심하고, 큰 아이의 황달은 간염이나 적혈구가 깨지는 병을 봐요.`,`부기가 온몸에 오면 신증후군(콩팥 병), 심부전, 단백질이 빠지는 병을 의심하고, 눈 주위에만 오면 콩팥 병이나 알레르기를 봐요.`,`멍이 유난히 많고 모양이 이상하면 피가 안 멎는 응고장애를 의심하고, 설명과 안 맞는 멍이면 학대 가능성도 꼭 살펴요.`],
+  look:[`발진은 '눌러서 사라지는가'를 봐요(유리로 눌러보기). 안 사라지면 출혈성이라 위험해요.`,`발진이 어디에 났는지(햇빛 닿는 곳·몸통·팔다리·점막), 모양(과녁·물집·혹), 입안에도 있는지를 봐요.`,`황달은 흰자와 점막에서, 빈혈은 결막과 손바닥이 창백한지로 확인해요.`,`피부 긴장도와 모세혈관 색, 점막이 마른 정도를 합쳐 탈수가 얼마나 심한지 가늠해요.`,`학대가 의심되는 멍은 설명과 안 맞거나, 생긴 시기가 제각각이거나, 잘 안 부딪히는 부위(귀·몸통·엉덩이)에 있어요.`],
+  age:[`갓난아기에겐 정상인 피부 변화가 많아요. 붉은 반점(중독성홍반), 엉덩이 몽고반점, 좁쌀종, 태어난 지 2~3일에 생기는 생리적 황달 등이에요.`,`아기 때는 영아혈관종(자라다 저절로 줄어드는 빨간 혹)이나 태열(지루피부염)이 흔해요.`,`카페오레 반점 1~5개나 생후 며칠의 황달은 흔하지만, 개수와 시기를 보고 병인지 가려요.`,`청소년기에는 사춘기와 함께 여드름이 나고, 목에 거뭇하고 두꺼워지는 변화(흑색가시세포증)는 인슐린 저항을 의심해요.`]}},
+
+{n:5,id:'s5',pos:'sit',title:'머리',sub:'숫구멍·봉합·머리뼈 단단함 (여기서 상체를 일으켜요)',
+ do:[`머리 크기·모양·좌우 대칭을 보고, 상체를 일으켜 숫구멍과 봉합선을 만져보고, 머리뼈가 단단한지(두개로), 빛이 통하는지(광선투과)를 확인해요.`],
+ tech:[`숫구멍과 봉합선은 상체를 일으킨 뒤 손끝으로 머리 위와 뒤를 부드럽게 만져요.`,`머리뼈가 무른지(두개로)는 귀 뒤 위쪽 뼈를 눌러 탁구공처럼 들어갔다 나오는지 봐요.`,`광선투과는 어두운 곳에서 펜라이트를 이마에 딱 붙여 머릿속이 빛으로 비치는지 봐요.`],
+ say:[`이제 머리를 보겠습니다. 크기와 모양이 정상이고 좌우 대칭입니다.`,`상체를 일으켜 보겠습니다. 앞쪽 숫구멍은 14~18개월, 뒤쪽은 2개월, 봉합선은 약 6개월에 닫히는데, 두 살 환아라 모두 닫혀 있습니다.`,`머리뼈가 무른 두개로가 없고, 빛도 통하지 않습니다.`],
+ why:[`'숫구멍'은 아기 머리뼈가 아직 안 붙어 말랑한 틈이에요. 너무 늦게 닫히면 갑상선기능저하나 수두증을, 너무 빨리 닫히면 뼈가 일찍 붙는 병을 의심해요.`,`'두개로'는 머리뼈가 탁구공처럼 물렁해지는 건데 구루병, 수두증, 비타민A 과잉, 선천매독에서 나타나요. 빛이 통하는 광선투과가 있으면 머릿속에 물이 찼다는(수두증) 뜻이에요.`],
+ norm:[`크기·모양·대칭이 정상이고, 숫구멍과 봉합이 닫혀 있고, 머리뼈가 단단하고 빛이 안 통하면 정상이에요.`],
+ q:[{q:'앞 숫구멍은 보통 언제 닫히나요?',a:'14~18개월이라, 두 살이면 닫혀 있어야 정상이에요.'},{q:'광선투과가 보이면 무슨 뜻인가요?',a:'머릿속에 물이 찼다는 뜻이라 수두증을 의심해요.'}],
+ study:{
+  dz:[`앞 숫구멍이 빵빵하게 부풀면 머릿속 압력이 높다는 뜻이라 수막염, 뇌출혈, 수두증을 의심해요(단, 우는 동안 잠깐 부푸는 건 정상이에요).`,`반대로 숫구멍이 쑥 꺼지면 탈수를 봐요.`,`숫구멍이 늦게 닫히거나 크면 갑상선기능저하, 구루병, 수두증, 다운증후군을 의심해요.`,`반대로 너무 일찍 닫히면 뼈가 일찍 붙는 병(두개골조기유합)이라 머리 모양이 찌그러져요.`,`머리에 혹이 있을 때, 봉합선을 넘어가면 분만 때 생긴 산류, 안 넘어가면 두혈종으로 구별해요.`,`늘 한쪽으로 눕혀 키워 뒤통수가 납작해지는 건(자세성 사두) 흔하고, 사경(목이 한쪽으로 기욺)과 관련돼요.`],
+  look:[`숫구멍의 크기와 긴장도(빵빵한지·꺼졌는지·정상으로 콩닥거리는지), 봉합이 벌어졌는지 봐요.`,`머리 모양과 대칭(찌그러짐), 머리둘레의 흐름(2번 성장과 연결해서)을 봐요.`,`머리뼈 단단함과 광선투과(수두증), 두피의 혹(혈종·뇌가 비어져 나온 것)을 봐요.`],
+  age:[`뒤 숫구멍은 1~2개월에, 앞 숫구멍은 9~18개월에 닫혀요(두 살이면 닫힘).`,`갓 태어났을 때는 분만으로 머리뼈가 살짝 겹치거나 벌어질 수 있는데 이건 정상이에요.`,`아기 때 머리가 빠르게 크므로 숫구멍을 추적하는 게 뇌 성장을 지켜보는 핵심이에요.`]}},
+
+{n:6,id:'s6',pos:'sit',title:'얼굴과 뇌신경 12개',sub:'얼굴 대칭·기형을 보고, 뇌신경 전체 틀을 잡기',
+ do:[`얼굴의 크기·모양·좌우 대칭, 그리고 미간·콧등·인중 주름을 봐요. 뇌신경은 이어지는 7~10번(눈·코·입·귀)에서 부위별로 확인해요.`],
+ tech:[`얼굴은 만지지 말고 모양만 보고 기형이 있는지, 좌우가 대칭인지 판단해요.`],
+ say:[`얼굴을 보겠습니다. 크기와 모양이 정상이고 좌우 대칭이며, 미간·콧등·인중 주름이 정상으로 특이한 기형이 없습니다.`,`표정이 대칭이라 얼굴신경(7번)이 정상이고, 감각을 느끼고 씹는 움직임이 있어 삼차신경(5번)도 정상입니다.`],
+ why:[`'뇌신경(CN)'은 뇌에서 곧장 나오는 12쌍의 신경이에요. 반사로 외우면 쉬워요. 빛은 2번이 받아 3번이 반응하고, 눈 움직임은 3·4·6번, 얼굴은 감각·씹기가 5번이고 표정이 7번, 소리는 8번, 구역질은 9번이 받아 10번이 반응하고, 혀는 12번이에요.`,`12개 이름은 후·시·동·활·삼·외·안·전정와우·설인·미주·부·설하 순서예요.`],
+ norm:[`얼굴이 대칭이고 기형이 없으며, 5번·7번 신경이 정상이면 돼요.`],
+ q:[{q:'얼굴 진찰에서 무엇을 보나요?',a:'좌우 대칭과 증후군 같은 특이한 기형을 눈으로 봐요.'},{q:'5번과 7번 신경은 무엇이 다른가요?',a:'5번(삼차)은 얼굴 감각과 씹기, 7번(얼굴)은 표정 짓는 근육을 맡아요.'}],
+ study:{
+  dz:[`특이한 얼굴(증후군 얼굴)이 단서가 돼요. 다운증후군은 납작한 얼굴과 위로 올라간 눈, 태아알코올증후군은 평평한 인중과 얇은 윗입술이 특징이에요.`,`얼굴이 한쪽으로 비대칭이면 7번 신경 마비를 의심하는데, 이마까지 안 움직이면 말초성(벨마비), 이마는 움직이면 중추성으로 나눠요.`,`인중이 갈라진 구순열이나 입천장이 갈라진 구개열은 얼굴이 만들어지는 과정의 이상이에요.`,`표정이 가면처럼 없으면 근육 병이나 힘이 빠진 상태를, 무표정하고 처져 있으면 중한 병을 의심해요.`],
+  look:[`눈·코·입의 간격과 위치(눈 사이가 너무 멀거나, 귀가 낮거나), 인중과 입술 모양을 봐요.`,`가만히 있을 때와 웃거나 찡그릴 때의 대칭을 보고, 얼굴 위쪽과 아래쪽을 나눠 봐요.`,`전체적인 인상(증후군 느낌)과 함께, 손이나 심장 같은 다른 곳의 기형 단서도 같이 살펴요.`],
+  age:[`갓난아기는 울 때만 입꼬리가 비뚤어 보일 수 있는데, 가벼운 변이일 수 있어요.`,`아기의 표정과 생후 2개월쯤의 사회적 미소는 7번 신경과 발달을 동시에 보여줘요.`,`증후군 얼굴은 자라면서 더 뚜렷해지기도, 옅어지기도 해요.`]}},
+
+{n:7,id:'s7',pos:'sit',title:'눈',sub:'눈꺼풀·흰자·동공·사시·빛반사',
+ do:[`눈꺼풀을 보고, 결막·흰자·동공을 보고, 사시가 있는지, 빛에 동공이 반응하는지, 움직이는 물체를 눈으로 따라오는지, 가까운 것을 볼 때 눈이 모이는지를 차례로 봐요. 마지막에 안저검사는 말로 설명해요.`],
+ tech:[`결막은 아래 눈꺼풀을 살짝 내려 창백(빈혈)하거나 충혈됐는지 봐요.`,`사시는 빛이 한쪽 눈동자 가운데에 비칠 때 반대쪽 눈에도 가운데에 맺히는지 봐요(각막반사).`,`빛반사는 펜라이트를 얼굴 옆에서 시작해 재빨리 눈을 비추고 다시 옆으로 치워요(동공이 작아지는지).`,`눈 따라오기는 펜을 얼굴 앞에서 좌우로 천천히 움직여요. 가까운 것 보기는 멀리 보다가 펜을 두 눈 사이로 가까이 가져가요.`],
+ say:[`눈을 보겠습니다. 눈꺼풀이 처진 안검하수가 없습니다.`,`아래 눈꺼풀을 내려 보니 결막에 빈혈이나 충혈이 없고, 흰자와 동공이 정상입니다.`,`각막반사로 사시가 없고, 빛반사가 정상입니다.`,`움직이는 펜을 잘 따라봐서 시각·눈돌림 관련 신경(2·3·4·6번)이 정상이고, 가까운 것 볼 때 눈도 잘 모입니다.`,`추가로 안저검사를 하면 망막의 부종이나 출혈도 볼 수 있습니다.`],
+ why:[`'안검하수'는 눈꺼풀이 처지는 것(터너증후군 등에서), '사시'는 두 눈이 같은 곳을 못 보는 거예요. 각막반사로 간단히 걸러내요.`,`빛반사와 가까운 것 볼 때 반응은 빛이나 거리 변화에 동공이 자동으로 작아지는 거예요. 2번 신경이 신호를 받아 3번 신경이 동공을 조여요.`],
+ norm:[`눈꺼풀 처짐과 사시가 없고, 결막·흰자·동공이 정상이며, 빛반사와 가까운 것 보기 반응이 정상이면 돼요.`],
+ q:[{q:'각막반사로 무엇을 보나요?',a:'사시(두 눈의 정렬)를 봐요. 빛이 양쪽 동공 같은 자리에 맺히면 정상이에요.'},{q:'6개월 미만 아기의 사시는요?',a:'가끔 있는 정도는 정상일 수 있어요.'}],
+ study:{
+  dz:[`가장 놓치면 안 되는 건 '백색동공'이에요. 눈에 손전등을 비췄을 때 보통은 빨간 반사가 나오는데, 그게 하얗게 보이면 망막모세포종(눈 속 암)이나 선천백내장일 수 있어 응급이에요. 그래서 빨간 반사 확인이 정말 중요해요.`,`사시가 계속되면 안 쓰는 눈의 시력이 발달을 멈추는 약시 위험이 있어요.`,`눈꺼풀이 처지면 선천성 외에 호너증후군(동공도 작아짐), 3번 신경 마비(동공이 커지고 눈이 바깥아래로 쏠림), 중증근무력증을 봐요.`,`망막에 부종이 보이면 뇌 압력이 높다는 뜻이고, 망막 출혈은 흔들린 아기(학대)에서 나타나기도 해요.`,`동공 크기가 양쪽이 다르거나 빛반사가 없으면 신경학적 응급이에요.`],
+  look:[`빨간 반사를 꼭 확인해요. 양쪽이 대칭이고 하얗지 않아야 해요.`,`각막반사 위치와 가림검사로 사시를 더 정확히 봐요.`,`동공의 크기·좌우 대칭·빛반사, 눈꺼풀 처짐 정도를 봐요.`,`눈을 여섯 방향으로 따라오게 해 눈 움직이는 신경(3·4·6번)이 어느 방향에서 안 되는지 봐요.`],
+  age:[`생후 6개월까지는 가끔 사시가 정상이고, 그 뒤까지 계속되면 안과에 보내요.`,`갓난아기가 눈을 맞추고 따라보는 건 시각 발달의 신호로, 보통 2~3개월에 고정해서 따라봐요.`,`이른둥이(미숙아)는 미숙아망막병증 검사가 필요하고, 아기가 눈물·눈곱이 많으면 눈물길이 막힌 경우가 흔한데 대개 저절로 좋아져요.`]}},
+
+{n:8,id:'s8',pos:'sit',title:'코',sub:'코막힘·분비물·부비동·코 안',
+ do:[`콧구멍 안을 보고, 부비동(코 옆 빈 공간)을 눌러 아픈지 보고, 코 안 상태는 말로 설명해요.`],
+ tech:[`콧구멍은 코끝을 살짝 들어 양쪽 안을 봐요.`,`부비동 압통은 이마(전두동)부터 코 옆 광대(상악동)까지 양손가락으로 눌러 아픈지 봐요.`,`코 안을 보는 기구(비경)가 없으면 말로 소견을 설명해요.`],
+ say:[`코를 보겠습니다. 코막힘이나 분비물, 출혈이 없습니다.`,`이마와 코 옆을 눌러도 부비동 압통이 없습니다.`,`코 안을 보면 코 가운데 벽이 정상이고 물혹(폴립)이 없습니다.`],
+ why:[`'부비동'은 코 옆에 있는 빈 공간인데, 여기에 염증(축농증)이 생기면 누를 때 아파요. 코 가운데 벽(비중격)이 휘었는지, 물혹(폴립)이 있는지도 살펴봐요.`],
+ norm:[`코막힘·분비물·출혈·압통이 없고, 코 가운데 벽이 정상이며 물혹이 없으면 돼요.`],
+ q:[{q:'부비동은 어디를 누르나요?',a:'이마(전두동)와 코 옆 광대(상악동)를 눌러요.'}],
+ study:{
+  dz:[`콧물 색이 단서예요. 맑으면 바이러스나 알레르기 비염, 누렇고 오래가면 세균성 부비동염을 봐요. 특히 한쪽에서만 누렇고 냄새나는 콧물이 나오면 아이가 코에 뭘 넣은 이물을 꼭 의심해요(유아에 흔해요).`,`코피가 반복되고 다른 곳에서도 피가 나면 피가 안 멎는 응고장애를 봐요.`,`코 물혹(폴립)이 보이면 낭성섬유증이라는 병을 의심해요(소아에서 폴립은 드물거든요).`,`알레르기 비염이 있으면 손바닥으로 코를 쓱 올리는 버릇, 눈 밑 다크서클 같은 단서가 있어요.`,`숨 쉴 때 콧구멍이 벌렁거리면 숨쉬기 힘들다는 신호예요.`],
+  look:[`콧물 색과 한쪽에서만 나오는지(이물!), 코 가운데 벽이 휘었거나 구멍 났는지, 점막 색(창백하면 알레르기)을 봐요.`,`물혹 유무, 콧구멍 벌렁임(호흡 힘든 정도)을 봐요.`,`부비동을 눌러 아프고 열과 콧물이 오래가면 세균성 부비동염을 의심해요.`],
+  age:[`아기는 코로만 숨을 쉬어서, 코가 막히면 젖을 못 빨고 숨쉬기가 힘들어져요.`,`이마 쪽 부비동은 어릴 때 아직 안 생겨서, 어린아이의 부비동염은 주로 코 옆과 눈 사이에 와요.`,`유아가 한쪽에서만 누런 콧물을 흘리면 콩이나 구슬 같은 이물을 가장 먼저 의심해요.`,`알레르기 비염은 학령기 이후에 늘어나요.`]}},
+
+{n:9,id:'s9',pos:'sit',title:'입',sub:'입술·치아·혀·편도·구역반사',
+ do:[`입술을 보고, "이~" 하게 해 잇몸과 치아를 보고, 혀를 내밀게 하고, 펜라이트로 입안과 편도를 보고, 마지막에 설압자로 구역반사를 봐요(구역질을 싫어하니 입 진찰 맨 끝에).`],
+ tech:[`혀를 내밀게 해서 한쪽으로 휘거나 위축됐는지 봐요(12번 신경).`,`입안은 펜라이트로 비추며 편도, 고름, 헐었는지, 딸기처럼 빨간 혀인지 봐요.`,`구역반사는 설압자로 혀 뒤쪽을 살짝 눌러 "욱" 하는 반응을 봐요.`],
+ say:[`입술과 입안을 보겠습니다. 입술 색과 촉촉함이 정상이고 말라 있지 않습니다.`,`잇몸과 치아 상태가 정상이고 특이한 입냄새가 없습니다.`,`혀가 위축되거나 한쪽으로 휘지 않아 혀밑신경(12번)이 정상입니다.`,`편도가 붓거나 고름, 궤양, 딸기혀가 없습니다.`,`구역반사가 정상이라 9번·10번 신경이 정상입니다.`],
+ why:[`입냄새도 단서예요. 케톤산증이면 아세톤(매니큐어) 냄새, 요독증이면 암모니아 냄새가 나요. '딸기혀'(혀가 딸기처럼 빨갛고 오돌토돌)는 성홍열이나 가와사키병에서 나타나요. 12번 신경이 마비되면 혀가 마비된 쪽으로 휘어요.`],
+ norm:[`입술·치아·잇몸이 정상이고, 입냄새가 없으며, 혀가 정상이고, 편도·고름·궤양이 없고, 구역반사가 정상이면 돼요.`],
+ q:[{q:'딸기혀는 무슨 병인가요?',a:'성홍열과 가와사키병에서 봐요.'},{q:'구역반사는 어느 신경인가요?',a:'9번(설인)이 받아 10번(미주)이 반응해요.'}],
+ study:{
+  dz:[`편도에 고름이 끼고 열이 나며 목 림프절이 붓는데 기침은 없으면 세균성 인두염(A군 연쇄구균)을 의심해요. 반대로 입안에 물집·궤양이 있으면 헤르판지나, 수족구병, 헤르페스 구내염 같은 바이러스 병이에요.`,`딸기혀는 성홍열, 그리고 가와사키병(여기에 눈 충혈·입술 갈라짐 등이 더해져요)에서 나타나요.`,`입안 점막이 마르면 탈수, 파래지면 중심청색증을 봐요.`,`치아의 충치, 변색, 잇몸이 붓는 것(약물이나 백혈병)도 봐요.`,`혀가 유난히 크면 갑상선기능저하, 베크위트-비데만증후군 같은 병을 의심해요.`],
+  look:[`편도 크기와 고름, 인후의 빨감·물집·궤양, 점막이 촉촉한지 봐요.`,`혀(딸기혀·큰 혀·휨), 입술(갈라짐·파래짐), 입천장(갈라짐)을 봐요.`,`치아 개수와 충치, 나는 상태, 입냄새(대사 병 단서)를 봐요.`,`가와사키병의 다섯 징후(눈 충혈·입술·발진·목 림프절·손발)가 같이 있는지 살펴요.`],
+  age:[`첫니는 6~10개월에 나고, 젖니 20개는 약 세 살에 다 나요. 영구치 첫 어금니는 여섯 살쯤이에요.`,`아기 입안의 하얀 아구창(곰팡이)이나 작은 잇몸 물집은 흔한 정상 변이예요.`,`유아는 여름에 수족구·헤르판지나가 잘 생기고, 학령기엔 연쇄구균 인두염이 늘어요.`,`이가 날 때(아기) 침을 많이 흘리는 건 정상이에요.`]}},
+
+{n:10,id:'s10',pos:'sit',title:'귀',sub:'귀 높이·크보스텍·청력·이경 (이경은 맨 마지막)',
+ do:[`귀 높이와 바깥귀를 보고 만져보고, 크보스텍 징후를 보고, 박수 소리로 청력을 보고, 마지막에 귀 안을 보는 기구(이경)를 넣어요. 이경은 제일 싫어하니 맨 끝에 해요.`],
+ tech:[`크보스텍 징후는 입꼬리와 광대뼈를 잇는 선의 귀 쪽 지점(귀 앞)을 톡톡 쳐서 입꼬리가 씰룩이는지 봐요.`,`청력은 아이가 안 보는 쪽에서 좌우로 박수를 쳐서 소리 난 쪽으로 고개를 돌리는지 봐요.`,`이경은 끝을 소독하고, 소아는 귀를 뒤아래로 당겨 넣어요. 엄마가 한 손은 아이 몸통, 한 손은 머리를 잡아 고정하게 해요.`],
+ say:[`귀를 보겠습니다. 귀 높이가 정상이고, 바깥귀에 통증이나 분비물이 없습니다.`,`크보스텍 징후가 없습니다.`,`안 보이는 쪽에서 박수를 치니 소리 쪽으로 돌아봐서 속귀신경(8번)이 정상입니다.`,`이경 끝을 소독하고 소아라 귀를 뒤아래로 당겨 넣겠습니다. 외이도와 고막이 깨끗합니다.`],
+ why:[`귀가 낮게 붙어 있으면 여러 증후군의 단서가 돼요. '크보스텍 징후'(뺨을 치면 입꼬리가 씰룩)가 양성이면 혈중 칼슘이 낮다는 뜻인데, 1개월 미만이나 5세 이상에선 정상일 수 있어요. 소아는 귀 안 길이 곧아서 이경을 넣을 때 귀를 뒤아래로 당겨야 고막이 보여요(어른은 뒤위로).`],
+ norm:[`귀 높이와 바깥귀가 정상이고, 크보스텍이 없고, 청력 반응이 있고, 외이도·고막이 깨끗하면 돼요.`],
+ q:[{q:'소아 이경은 귀를 어디로 당기나요?',a:'뒤아래로 당겨요(어른은 뒤위로).'},{q:'크보스텍 양성은 무슨 뜻인가요?',a:'혈중 칼슘이 낮다는 뜻이에요. 단, 아기나 큰 아이에선 정상일 수 있어요.'}],
+ study:{
+  dz:[`고막이 빨갛고 빵빵하게 부풀면 급성 중이염, 고막 안에 물이나 기포가 보이고 들어가 있으면 삼출성 중이염(소리가 잘 안 들림)을 의심해요. 고막에 구멍이 나거나 진물이 나오기도 해요.`,`귀 안 길(외이도)이 빨갛고, 귀를 당기면 아프면 외이도염이에요. 귀지나 이물도 봐요.`,`귀 앞에 작은 구멍이나 살점(부속이개)이 있으면 콩팥이나 청력 이상이 같이 있을 수 있어 살펴봐요(귀와 콩팥은 같은 시기에 만들어지거든요).`,`귀가 낮게 붙어 있으면 다운증후군, 터너증후군 등 여러 증후군을 의심해요.`,`잘 안 들리면 선천성 난청이나 반복 중이염 때문일 수 있고, 이건 말 배우는 걸 늦춰요.`,`귀 뒤가 빨갛게 붓고 아프면 중이염의 합병증인 유양돌기염이에요.`],
+  look:[`고막의 색·투명도·부풀거나 들어감·움직임, 진물 여부를 봐요.`,`바깥귀 위치·모양·딸린 살점, 귀 앞이나 뒤를 눌러 아픈지 봐요.`,`나이에 맞는 방법으로 청력 반응을 보고, 말 발달과 함께 봐요.`],
+  age:[`중이염은 아기와 유아에 잘 생겨요. 귀와 코를 잇는 관이 짧고 수평이라 콧물이 역류하기 쉽거든요.`,`갓난아기 청력 검사는 꼭 해야 해요. 일찍 발견해야 말을 제때 배우거든요.`,`청력 보는 법은 나이마다 달라요. 아기는 큰 소리에 깜짝 놀라는지, 유아는 소리 쪽을 보는지, 큰 아이는 순음청력검사로 봐요.`]}},
+
+{n:11,id:'s11',pos:'sit',title:'목',sub:'물갈퀴목·목 근육·갑상샘·림프절',
+ do:[`목에 물갈퀴(webbed neck)가 있는지, 목 근육(SCM)이 짧은지 보고, 뒤에서 갑상샘을 만져보고, 림프절을 여섯 군데 만져봐요.`],
+ tech:[`갑상샘은 목을 살짝 들게 하고 뒤에서 만져요. 침을 삼킬 때 위아래로 움직이는지 봐요(정상은 잘 안 만져져요).`,`림프절은 손가락 세 개로 살살 돌리며 뒤통수, 귀 뒤, 귀 앞, 턱 아래, 목, 빗장뼈 위 순으로 만져요.`],
+ say:[`목을 보겠습니다. 물갈퀴목이 없고, 목 근육이 짧아 보이지 않습니다.`,`뒤에서 갑상샘을 만져보니 잡히지 않아 정상입니다.`,`림프절을 만져보니 모두 1cm 이하로 작고, 부드럽고 잘 움직이며 누를 때 아프지 않아 정상입니다.`],
+ why:[`'물갈퀴목'은 목 옆 피부가 날개처럼 늘어진 건데 터너증후군이나 누난증후군에서 나타나요. 목 근육(SCM)이 짧으면 목이 한쪽으로 기우는 사경이에요. 림프절은 1cm 이하로 작고 말랑하고 잘 움직이고 안 아프면 정상이고, 딱딱하고 안 움직이고 아프면 감염이나 종양을 의심해요.`],
+ norm:[`물갈퀴목과 목 근육 단축이 없고, 갑상샘이 안 만져지고, 림프절이 작고 부드럽고 안 아프면 돼요.`],
+ q:[{q:'물갈퀴목은 어떤 증후군에서 보나요?',a:'터너증후군과 누난증후군이에요.'},{q:'정상 림프절의 특징은요?',a:'1cm 이하로 작고, 부드럽고, 잘 움직이고, 누를 때 안 아파요.'}],
+ study:{
+  dz:[`목에 혹이 만져지면 위치로 구별해요. 가운데에 있고 침 삼킬 때 위로 움직이면 갑상설관낭종, 옆 목 근육 앞에 있으면 새열낭종, 뒤쪽에 물렁하고 빛이 통하면 림프관종이에요.`,`림프절이 양쪽으로 말랑하게 부으면 보통 바이러스 반응이고, 한쪽만 아프고 빨개지면 세균성 림프절염이에요. 하지만 딱딱하고 안 움직이고 안 아프며 2cm 넘거나 빗장뼈 위에 있으면 림프종 같은 악성을 경고하는 신호예요.`,`온몸의 림프절이 붓고 간·비장이 커지면 EBV 감염(전염성 단핵구증), 백혈병, 림프종을 봐요.`,`갑상샘이 커지면 갑상선염이나 기능 이상을, 목이 뻣뻣하면 수막염을, 목이 한쪽으로 기울면 사경을 의심해요.`,`물갈퀴목에 키가 작고 생리를 안 하면 터너증후군, 폐동맥이 좁으면 누난증후군이에요.`],
+  look:[`혹은 위치·움직임·침 삼킬 때 이동·아픈지·빛이 통하는지·빨간지를 봐요.`,`림프절 여섯 군데와 빗장뼈 위(여긴 항상 의심)를 보고, 크기·딱딱함·고정 여부를 봐요.`,`갑상샘 크기와 혹, 목 움직임 범위(사경·수막자극)를 봐요.`],
+  age:[`목이나 사타구니에 작은 림프절이 만져지는 건 아이에선 정상이에요.`,`선천성 사경은 생후 2~4주에 목 근육의 혹으로 나타나고, 일찍 스트레칭하면 좋아져요.`,`바이러스로 림프절이 붓는 건 아이에게 아주 흔해요.`,`빗장뼈 위 림프절이나 고정된 혹은 어느 나이든 정밀검사를 해요.`]}},
+
+{n:12,id:'s12',pos:'sit',title:'가슴과 폐',sub:'보고·만지고·두드리고·듣기',
+ do:[`가슴 모양·대칭·함몰과 숨 쉬는 모습을 보고, 만져보고(성음진탕), 두드려보고(타진), 앞뒤로 청진해요.`],
+ tech:[`만지기(촉진)는 두 살이라 협조가 안 되므로, 청진하면서 간접적으로 떨림을 느끼는 걸로 대신한다고 말해요.`,`두드리기(타진)는 손가락을 갈비뼈와 나란히 갈비뼈 사이에 대고 두드려요. 양쪽 같은 높이를 비교하며 내려와요.`,`청진은 'ㄹ'자로 지그재그 그리며 앞뒤 모두, 한 곳에서 20초 이상 천천히 들어요(들숨과 날숨을 다 들어야 하니까).`],
+ say:[`가슴과 호흡기를 보겠습니다. 앞뒤 가슴 모양이 대칭이고 흉곽 함몰이 없습니다.`,`숨이 빠르거나 콧구멍이 벌렁거리지 않고, 주로 배로 숨을 쉽니다(여섯 살 이하는 정상입니다).`,`두 살이라 청진하며 떨림을 느끼는 것으로 촉진을 대신하겠습니다. 정상입니다.`,`두드려 보니 정상이고, 청진하니 정상 호흡음이 잘 들리며 쌕쌕거림이나 거품소리 같은 이상한 소리가 없습니다.`],
+ why:[`숨 쉴 때 갈비뼈 사이나 목 아래가 쑥 들어가는 '함몰호흡'은 아이가 숨쉬기 힘들다는 신호예요. '성음진탕'은 말할 때 가슴이 떨리는 건데, 폐와 가슴벽 사이에 공기나 물이 차면(기흉·흉수) 떨림이 줄고, 폐가 단단해지면(폐렴) 늘어요.`],
+ norm:[`가슴이 대칭이고 함몰이 없으며, 배로 숨 쉬고, 두드림과 청진이 정상이면 돼요.`],
+ q:[{q:'두 살은 왜 성음진탕 검사가 어렵나요?',a:'일부러 말을 시키기 어려워서, 청진으로 대신해요.'},{q:'폐를 두드릴 때 손가락 방향은요?',a:'갈비뼈와 나란히, 갈비뼈 사이에 대고 두드려요.'}],
+ study:{
+  dz:[`날숨에 쌕쌕거리는 소리(천명음)가 나면 천식, 아기 세기관지염(RSV라는 바이러스가 흔한 원인), 기관지 이물을 봐요. 반대로 들숨에 컹컹대는 소리(stridor)가 나면 크룹, 후두가 약한 것, 이물, 후두개염을 의심해요.`,`거품 터지는 소리(수포음)는 폐렴이나 폐부종을, 호흡음이 줄면 폐가 쪼그라들었거나(무기폐) 물·공기가 찬 것을 봐요.`,`갈비뼈 사이가 들어가고 콧구멍이 벌렁거리고 끙끙대고 숨이 빠르면 숨쉬기가 많이 힘든 거라 얼마나 위급한지 따져요.`,`가슴 모양이 오목하거나(오목가슴) 새 가슴처럼 튀어나오기도 하고, 가슴이 술통처럼 부풀면 공기가 갇히는 천식을 봐요.`,`두드릴 때 통통 울리면 공기가 갇힌 것이나 기흉, 둔탁하면 폐렴이나 물이 찬 것이에요.`],
+  look:[`숨쉬는 노력을 봐요. 호흡수, 갈비뼈·목·명치 함몰, 콧구멍 벌렁임, 끙끙대는 소리, 목·어깨 근육을 쓰는지 봐요.`,`양쪽 대칭, 입술 파래짐, 산소포화도, 그리고 말하거나 젖을 먹을 수 있는지로 위급함을 봐요.`,`청진으로 양쪽 호흡음이 같은지, 줄어든 곳이 있는지, 이상한 소리가 들숨·날숨 언제 나는지 봐요.`,`들숨에 나는 소리(stridor)는 윗숨길이라 더 위급하고, 날숨에 나는 소리(천명)는 아랫숨길 문제예요.`],
+  age:[`여섯 살 이하는 배로 숨 쉬는 게 정상이고, 두 살까지는 가슴둘레가 머리둘레와 비슷해요.`,`아기 세기관지염(RSV)은 쌕쌕거림과 함몰이, 유아의 크룹은 컹컹대는 기침과 stridor가 특징이에요.`,`갓난아기는 숨을 쉬다 잠깐 멈추는 주기성 호흡이 정상이지만, 20초 넘게 멈추면 비정상이에요.`,`아기는 갈비뼈 근육이 약하고 횡격막에 의존해서 쉽게 지치고 숨이 가빠져요.`]}},
+
+{n:13,id:'s13',pos:'sit',title:'심장',sub:'보고·만지고·네 자리에서 듣기',
+ do:[`이상한 박동이 보이는지 보고, 심장 꼭지·왼쪽 가슴뼈 옆·위쪽을 만져 떨림이 있는지 보고, 판막 네 자리에서 청진해요.`],
+ tech:[`만지기는 손바닥을 심장 꼭지에 대고 왼쪽 가슴뼈 옆, 위쪽 순으로 박동과 떨림(thrill)을 느껴요.`,`청진은 오른쪽 위 갈비뼈 사이(대동맥판) → 왼쪽 위(폐동맥판) → 왼쪽 아래 가슴뼈 옆(삼첨판) → 맨 아래 꼭지(승모판) 네 자리에서 충분히 들어요.`],
+ say:[`심장을 보겠습니다. 이상한 박동이 보이지 않습니다.`,`만져 보니 정상 박동이고 떨림이 느껴지지 않습니다.`,`네 자리에서 청진하니 심장소리가 정상이고 잡음이 들리지 않습니다.`,`소아에 흔한 ASD는 두 번째 소리가 갈라지는지, VSD는 수축 내내 잡음이 나는지, PDA는 계속 이어지는 잡음이 나는지 주의해 듣겠습니다.`],
+ why:[`'떨림(thrill)'은 손에 느껴지는 잔떨림으로, 잡음이 아주 강할 때 생겨요. 심장에 흔한 선천 기형 셋 중 ASD(심방 사이 구멍)는 두 번째 소리가 갈라지고, VSD(심실 사이 구멍)는 왼쪽 아래 가슴뼈 옆에서, PDA(안 닫힌 혈관)는 계속 이어지는 잡음이 특징이에요.`],
+ norm:[`이상 박동과 떨림이 없고, 심장소리가 정상이며 잡음이 없으면 돼요.`],
+ q:[{q:'ASD의 특징적인 소견은요?',a:'두 번째 심장소리가 둘로 갈라져 들리는 거예요(고정 분열).'},{q:'네 자리 청진 순서는요?',a:'오른쪽 위 → 왼쪽 위 → 왼쪽 아래 → 맨 아래 꼭지예요.'}],
+ study:{
+  dz:[`피부가 안 파래지는 심장병으로는 VSD(가장 흔함, 수축 내내 잡음), ASD(두 번째 소리 갈라짐), PDA(계속 이어지는 잡음), 대동맥이 좁아진 대동맥축착(팔다리 혈압 차이, 다리 맥박 약함), 판막이 좁은 병이 있어요.`,`피부가 파래지는 심장병으로는 팔로네징후(TOF, 가장 흔함), 큰 혈관이 바뀐 것(대혈관전위) 등이 있어요.`,`심장이 힘들면(심부전) 젖 먹을 때 땀이 나고 숨이 가쁘며 살이 안 찌고 간이 커지고 맥박이 빨라져요.`,`소아에선 아무 병 없는 '기능성 잡음'이 아주 흔해요. 수축할 때만 짧게 나고 자세를 바꾸면 변하며 증상이 없으면 정상이에요.`,`가와사키병은 심장 동맥에 혹을 만들 수 있고, 류마티스열은 판막을 상하게 해요.`],
+  look:[`잡음을 분석해요. 언제(수축·이완·계속), 어디서, 어디로 퍼지는지, 얼마나 센지(떨림이 있으면 센 거예요), 자세로 변하는지로 기능성인지 병인지 가려요.`,`다리 맥박과 팔다리 혈압을 꼭 봐요(대동맥축착 걸러내기). 피부가 파래지는지, 피가 잘 도는지도 봐요.`,`심부전 단서로 간이 커졌는지, 젖을 잘 먹는지, 땀을 흘리는지 봐요.`],
+  age:[`기능성 잡음은 소아 대부분이 한 번쯤 들어요. 증상 없고 전형적이면 정상이에요.`,`PDA는 이른둥이에 흔해요(정상적으로 닫히는 게 늦어서). 만삭아는 보통 태어나고 닫혀요.`,`피부가 파래지는 심장병은 갓난아기 때 나타나요(닫혀야 할 관이 닫히면서 나빠져요).`,`아기는 정상 맥박이 아주 빨라서(약 140), '빠르다'는 기준도 나이별로 달라요.`]}},
+
+{n:14,id:'s14',pos:'sit',title:'CVAT (콩팥 두드리기)',sub:'배를 보기 전, 앉은 김에 콩팥 자리 두드리기',
+ do:[`등 쪽 갈비뼈와 척추가 만나는 자리(콩팥이 있는 곳)를 두드려 아픈지 봐요.`],
+ tech:[`한 손바닥을 등 아래쪽 그 자리에 대고, 다른 주먹으로 그 손등을 가볍게 쳐요.`],
+ say:[`배를 보기 전에 콩팥 자리(CVA)를 평가하겠습니다. 두드려도 아프지 않아 정상입니다.`],
+ why:[`이 자리를 두드려 아프면(CVAT) 콩팥에 염증이 생긴 신우신염이나 결석을 의심해요. 앉아 있을 때 등에서 하니까, 가슴 진찰 끝에 이어서 하면 자세를 덜 바꿔요.`],
+ norm:[`두드려도 아프지 않으면 정상이에요.`],
+ q:[{q:'이 부위가 아프면 무엇을 의심하나요?',a:'콩팥 염증(신우신염)이나 콩팥 결석을 의심해요.'}],
+ study:{
+  dz:[`이 자리가 아프고 열이 나면 급성 신우신염(콩팥 감염)이에요. 소아의 요로감염은 콩팥에 흉터를 남길 수 있어 적극적으로 살펴요.`,`옆구리가 아프고 피오줌이 나오면 콩팥 결석이나 콩팥 혈관이 막힌 걸 봐요.`,`아기 옆구리에 혹이 만져지면 콩팥에 물이 찬 수신증, 콩팥 암(윌름스종양), 신경 쪽 암(신경모세포종)을 의심해요.`,`요로감염이 자꾸 재발하면 오줌이 거꾸로 올라가는 방광요관역류(VUR)를 의심해요.`],
+  look:[`열, 오줌 증상(자주 봄·아픔·냄새), 옆구리 혹이 같이 있는지 봐요.`,`소변검사(고름·세균)와 연결해 봐요. 어린아이의 요로감염은 증상이 뚜렷하지 않거든요.`,`피오줌이나 고혈압(콩팥 병 단서)도 봐요.`],
+  age:[`아기의 요로감염은 다른 증상 없이 열만 날 수 있어서, 원인 모를 열이 나면 소변검사를 해요.`,`남자아기는 영아기에, 여자아기는 그 이후에 요로감염이 더 많아요.`,`아기의 배 혹은 콩팥에서 생기는 경우가 흔해요.`]}},
+
+{n:15,id:'s15',pos:'lie',title:'배 (복부)',sub:'보고·듣고·두드리고·만지기 (이 순서가 중요해요)',
+ do:[`다시 눕혀 무릎을 굽히고, 보고 → 듣고 → 두드리고 → 만져요(얕게 그리고 깊게). 마지막에 간·비장·콩팥을 만져요.`],
+ tech:[`아이 오른쪽에 서요. 배는 만지면 장 소리가 바뀌므로 '듣기(청진)를 만지기(촉진)보다 먼저' 해요.`,`청진은 배를 넷으로 나눠 각 칸을 30초씩 들어요. 두드리기와 만지기는 아픈 곳이 있으면 반대쪽부터 해요.`,`간은 오른쪽 아래에서 위로 올라가며 갈비뼈 아래 1cm쯤 만지고, 비장은 왼쪽 갈비뼈 아래, 콩팥은 정상이면 안 만져져요.`],
+ say:[`배를 보겠습니다. 평평하고 대칭이며 배가 부르거나 겉으로 장 움직임이 보이지 않습니다. 흉터·자색 줄·정맥 확장·멍이 없고 배꼽도 정상이며 배꼽 탈장이 없습니다.`,`장 소리가 1분에 약 10회로 정상입니다.`,`두드리니 정상 울림이고, 만져도 아프거나 뗄 때 더 아픈 반발통이 없습니다.`,`간이 갈비뼈 아래 1cm로 정상, 비장은 끝만 살짝, 콩팥은 안 만져져 정상입니다.`],
+ why:[`배만 유일하게 '듣기를 먼저' 해요. 만지면 장이 자극받아 장 소리가 달라지거든요. '반발통'은 누를 때보다 뗄 때 더 아픈 건데, 배 안 막(복막)에 염증이 생긴 위험한 신호예요. 두 살까지는 배꼽 탈장이나 간이 1cm 만져지는 건 정상일 수 있어요.`],
+ norm:[`배가 부르지 않고 장 소리가 정상이며, 누르거나 뗄 때 안 아프고, 간 1cm·비장 끝만·콩팥은 안 만져지면 돼요.`],
+ q:[{q:'배만 순서가 다른 이유는요?',a:'만지면 장 소리가 바뀌어서, 듣기를 만지기보다 먼저 해요.'},{q:'반발통은 무엇을 뜻하나요?',a:'배 안 막의 자극, 즉 복막염을 뜻해요.'}],
+ study:{
+  dz:[`갑자기 배가 아플 때, 오른쪽 아래가 아프고 뗄 때 더 아프면 충수염(맹장염), 발작적으로 아프고 소시지 같은 혹과 젤리 같은 피똥이 나오면 장이 겹친 장중첩증, 초록색 담즙을 토하면 장이 막힌 걸 의심해요.`,`간이 커지면 심부전, 간염, EBV 감염, 대사 물질이 쌓이는 병, 종양을 봐요. 비장이 커지면 감염, 적혈구가 깨지는 병, 간 혈류가 막힌 것, 혈액암을 봐요.`,`옆구리에 혹이 있으면 콩팥에서 생기는 윌름스종양, 가운데를 넘는 혹이면 신경모세포종을 의심해요.`,`배가 빵빵하면 가스, 복수, 장 막힘, 또는 장 신경이 없는 거대결장(허쉬슈프룽병)을 봐요.`,`생후 3~6주 아기가 젖을 분수처럼 토하고 배에 올리브 같은 혹이 만져지면 유문협착이에요.`,`겉으로 장 움직임이 보이면 장이 막힌 것, 배 정맥이 두드러지면 간 혈류가 막힌 것을 봐요.`],
+  look:[`배 윤곽(평평한지·부른지), 겉으로 보이는 장 움직임, 정맥 확장, 흉터, 배꼽(탈장)을 봐요.`,`아픈 곳과 반발통, 배가 딱딱하게 긴장하는지(복막 자극), 혹(위치·움직임·박동)을 봐요.`,`간 크기(갈비뼈 아래 몇 cm), 비장, 콩팥이 만져지는지와 간 가장자리 느낌을 봐요.`,`사타구니와 음부까지(탈장·혹과 연결해서) 봐요.`],
+  age:[`장중첩증은 영아·유아(3개월~3세)에, 충수염은 학령기 이후에 더 전형적이에요.`,`유문협착은 생후 3~6주 남자아기에, 허쉬슈프룽병은 갓난아기의 태변이 늦게 나올 때 의심해요.`,`아기는 간이 갈비뼈 아래 1~2cm, 유아는 1cm 만져지고 비장 끝이 만져지는 건 정상일 수 있어요.`,`배꼽 탈장은 대부분 두 살(길게는 네다섯 살)까지 저절로 닫혀요.`]}},
+
+{n:16,id:'s16',pos:'lie',title:'생식기',sub:'동의를 구한 뒤 · 고환·음경·탈장·반사',
+ do:[`보호자 동의를 구하고, 음경·고환·음모를 보고(Tanner 단계), 고환을 만지고, 펜라이트로 빛이 통하는지 보고, 허벅지 안쪽을 긁어 고환이 올라가는지 봐요.`],
+ tech:[`먼저 "생식기 진찰을 하겠습니다, 괜찮을까요?" 하고 동의를 구한 뒤 "다리를 벌리겠습니다" 해요.`,`고환은 아이를 책상다리로 앉히고, 사타구니 위쪽에 손가락을 놓고 음낭 쪽으로 부드럽게 밀어 만져요.`,`음낭에 펜라이트를 대 빛이 통하는지(물이 차면 통해요) 봐요.`,`허벅지 안쪽을 긁으면 같은 쪽 고환이 올라가는지 봐요(고환올림근 반사).`],
+ say:[`동의를 구한 뒤 생식기를 보겠습니다. 고환이 4cc 미만이고 음경과 음모가 Tanner 1기로 사춘기 이전이라 성성숙도가 정상입니다.`,`고환에 만져지는 혹이 없고, 울거나 배에 힘줄 때 튀어나오는 혹도 없어 사타구니 탈장이 없습니다.`,`펜라이트 빛이 통하지 않아 음낭에 물이 찬 음낭수종이 없습니다.`,`허벅지 안쪽을 긁으니 고환이 올라가 반사가 정상입니다.`],
+ why:[`'Tanner 단계'는 사춘기가 얼마나 진행됐는지 나누는 기준인데 두 살은 1기(사춘기 전)예요. '사타구니 탈장'은 배에 힘줄 때 장이 사타구니로 튀어나오는 거예요. '음낭수종'은 음낭에 물이 찬 건데 빛이 통하면 있는 거고, 아기 때는 정상일 수 있어요.`],
+ norm:[`Tanner 1기이고, 탈장과 음낭수종이 없으며, 고환올림근 반사가 정상이면 돼요.`],
+ q:[{q:'음낭수종은 어떻게 가려내나요?',a:'펜라이트를 대 빛이 통하면 물이 찬 거예요.'},{q:'두 살의 정상 Tanner는요?',a:'1기(사춘기 이전)예요.'}],
+ study:{
+  dz:[`고환이 음낭에 없으면(잠복고환) 돌까지 안 내려올 경우 수술해요. 그냥 두면 나중에 불임이나 암 위험이 커지거든요.`,`음낭이 갑자기 아프면 응급이에요. 고환이 꼬인 고환염전(반사가 사라지고 고환이 올라가 있음), 부고환염, 부속물 꼬임을 봐요. 특히 염전은 시간 다툼이라 가장 먼저 배제해요.`,`사타구니가 불룩하면 탈장인데, 빛이 통하는 음낭수종과 구별하고, 안 들어가고 아프면 응급(감돈)이에요.`,`오줌 나오는 구멍이 아래쪽에 있으면(요도하열) 비뇨생식기 기형이라 할례를 보류해요.`,`남자아이가 9세 전에 고환이 커지면 성조숙증, 성기가 남녀 구분이 애매하면 호르몬 병(선천 부신과형성)을 봐요.`],
+  look:[`고환의 위치·크기·좌우(안 내려온 것과 일시적으로 올라간 것 구별), 통증·빨개짐을 봐요.`,`음낭에 빛이 통하는지(물), 탈장(힘줄 때), 음경(오줌 구멍 위치·휨)을 봐요.`,`Tanner 단계와 음모, 남녀가 애매한 생식기인지 봐요.`,`갑자기 음낭이 아프면 고환 꼬임을 가장 먼저 배제해요. 늦으면 고환을 잃거든요.`],
+  age:[`갓난아기 음낭수종은 흔하고 대개 돌까지 저절로 없어져요.`,`안 내려온 고환은 이른둥이에 흔하고 대부분 생후 3~6개월에 내려와요. 돌까지 안 되면 수술해요.`,`따뜻하면 내려오는 고환(견인고환)은 정상 변이예요.`,`사춘기 첫 신호는 고환이 4mL 넘게 커지는 거예요(약 9~11세).`]}},
+
+{n:17,id:'s17',pos:'lie',title:'항문과 직장 (DRE)',sub:'동의를 구한 뒤 · 항문 보기와 손가락 검사',
+ do:[`동의를 구하고, 항문을 보고(치질·항문 찢김), 직장수지검사(DRE)를 하고, 손가락의 변 상태를 봐요.`],
+ tech:[`동의 후 누운 채(또는 옆으로) 한다고 말해요.`,`DRE는 장갑을 끼고 새끼손가락에 글리세린을 발라 천천히 넣고, 한 바퀴 이상 돌려 혹이나 통증을 봐요. 뺀 뒤 손가락의 변 색과 피를 봐요.`],
+ say:[`동의를 구한 뒤 항문과 직장을 보겠습니다. 항문이 정상이고 치질이나 항문 찢김이 없습니다.`,`손가락을 넣어 보니 아프거나 혹이 만져지지 않고, 변 상태가 정상이며 피가 묻어나오지 않습니다.`],
+ why:[`소아는 손가락이 가늘어야 해서 새끼손가락을 쓰고 글리세린으로 미끄럽게 해요. 변에 피가 묻으면 장 출혈이나 항문이 찢어진 걸 의심해요. 교수님에 따라 손가락 검사는 생략하라고 할 수도 있어요.`],
+ norm:[`항문과 그 주변이 정상이고, 혹이나 통증이 없으며, 변이 정상이고 피가 없으면 돼요.`],
+ q:[{q:'소아 직장 검사에는 어느 손가락을 쓰나요?',a:'가늘어서 새끼손가락을 써요.'}],
+ study:{
+  dz:[`변에 피가 보이면 원인이 여러 가지예요. 항문이 찢어진 것(변비로 인한 선홍색 피가 가장 흔함), 소아 폴립, 메켈게실, 장중첩증(젤리 같은 피똥), 세균성 장염, 우유 알레르기를 봐요.`,`변비가 심하거나 변을 잘 못 보면 대부분 기능성 변비지만, 갓난아기가 태변을 48시간 넘게 안 보고 직장이 비어 있다가 손가락 빼면 변이 쏟아지면 장 신경이 없는 허쉬슈프룽병을 의심해요.`,`항문 위치가 이상하거나 막혀 있으면(쇄항) 다른 기형도 같이 있을 수 있어 살펴요.`,`항문 주위에 농양이나 길(치루)이 있거나, 가려우면 요충을 봐요.`,`설명과 안 맞는 항문 상처는 학대 가능성도 가려봐요.`],
+  look:[`항문 위치·열림·빨개짐·찢김·치루·직장이 빠져나옴을 봐요.`,`괄약근 힘, 직장에 변이 있는지(허쉬슈프룽병은 비어 있음)와 혹을 봐요.`,`손가락의 변 색(선혈·검은 변)과 잠혈을 봐요.`,`회음부 전체를 봐서 학대나 기형 단서를 봐요.`],
+  age:[`갓난아기는 태변을 24~48시간 안에 봐요. 늦으면 허쉬슈프룽병이나 장 막힘을 의심해요.`,`아기가 변비에 살까지 안 찌면 허쉬슈프룽병이나 갑상선기능저하 같은 기질적 원인을 의심해요.`,`유아의 항문 찢김은 변비성 변혈의 가장 흔한 원인이에요.`,`소아의 손가락 직장 검사는 꼭 필요할 때만, 새끼손가락으로 해요.`]}},
+
+{n:18,id:'s18',pos:'lie',title:'수막자극 징후',sub:'뇌를 싸는 막에 염증이 있는지 보는 네 가지',
+ do:[`편안히 누운 채로 네 가지 징후를 차례로 봐요. 모두 음성이면 정상이에요.`],
+ tech:[`목 뻣뻣함은 한 손은 가슴에, 다른 손으로 고개를 굽혀 턱이 가슴에 닿는지(저항·통증) 봐요.`,`Brudzinski는 고개를 굽힐 때 엉덩이·무릎이 저절로 굽으면 양성이에요.`,`Kernig는 엉덩이를 90도 굽힌 뒤 무릎을 펴봐요(정상은 135도 이상 펴져요).`,`Lasègue는 무릎을 편 채 다리를 들어올려요(정상은 70~90도 올라가요). 천천히 해요.`],
+ say:[`수막자극 징후를 보겠습니다. 아이는 편안히 누워 있습니다.`,`목 뻣뻣함, Brudzinski, Kernig, Lasègue 네 가지 모두 음성이라 수막자극 징후가 없습니다.`],
+ why:[`뇌를 싸는 막에 염증이 생기면 척수 신경이 당겨질 때 아파서, 무릎과 엉덩이를 굽혀 그 당김을 피하려 해요. 그 반응을 보는 거예요. Lasègue 검사는 허리 디스크 볼 때 하는 다리 들기(하지직거상, SLR)와 같은 동작이에요.`],
+ norm:[`네 가지 징후가 모두 음성이면 돼요.`],
+ q:[{q:'Brudzinski 양성이란 무엇인가요?',a:'목을 굽힐 때 엉덩이와 무릎이 저절로 굽는 거예요.'},{q:'Kernig 정상 각도는요?',a:'무릎이 135도 이상 펴지면 정상이에요.'}],
+ study:{
+  dz:[`이 징후가 양성이면 수막염(세균성이면 응급), 뇌염, 뇌를 싸는 막 아래 출혈(지주막하출혈)을 의심해요.`,`함께 나타나는 것으로 열, 두통, 구토, 의식 저하, 그리고 수막알균 감염의 점상출혈·자색 반점, 빛을 싫어함이 있어요.`,`목이 뻣뻣한 게 다 수막염은 아니에요. 인두 뒤 농양, 목 림프절염, 사경과 구별해야 해요.`,`아주 중요한 점은, 아기와 갓난아기는 이런 징후가 안 나타날 수 있어요. 대신 축 처지고 보채고 숫구멍이 빵빵하고 안 먹는 게 단서예요.`],
+  look:[`열, 의식, 숫구멍(아기는 빵빵한지), 피부 자색 반점, 빛 싫어함, 구토를 봐요.`,`Kernig·Brudzinski 양성 여부와 함께 전체적으로 많이 아파 보이는지 봐요.`,`의심되면 바로 척수액 검사(요추천자)를 고려하는 응급 상황이에요.`],
+  age:[`두 살 미만에선 이 고전적 징후가 잘 안 나타나요. 그래서 비특이적 증상에 더 의존해요.`,`갓난아기 수막염은 체온이 들쭉날쭉하고 안 먹고 축 처지고 숫구멍이 빵빵해지는 걸로 나타나요.`,`예방접종(Hib·폐구균·수막구균) 덕분에 세균성 수막염이 많이 줄었어요.`]}},
+
+{n:19,id:'s19',pos:'lie',title:'상위운동신경 (UMN)',sup:'',sub:'뇌·척수에서 내려오는 신경길이 괜찮은지',
+ do:[`바빈스키 반사와 발목 클로누스를 봐요. 음성이면 정상이에요.`],
+ tech:[`바빈스키는 망치 뒤끝으로 발바닥을 뒤꿈치에서 새끼발가락 쪽으로 긁어요.`,`발목 클로누스는 발목을 흔들흔들하다 갑자기 발등 쪽으로 확 꺾어, 발이 떨리듯 반복해 움직이는지 봐요.`],
+ say:[`상위운동신경을 보겠습니다.`,`바빈스키 반사와 발목 클로누스가 모두 음성이라 상위운동신경이 정상입니다.`],
+ why:[`'바빈스키 양성'은 발바닥을 긁을 때 엄지발가락이 위로 젖혀지고 나머지가 부채처럼 벌어지는 건데, 뇌에서 내려오는 신경길(UMN)이 상했다는 뜻이에요. 단, 1세 이하는 정상이에요. '클로누스'는 반복되는 떨림으로, 그 신경길이 과하게 흥분했다는 신호예요.`],
+ norm:[`두 살 기준으로 바빈스키와 클로누스가 음성이면 정상이에요.`],
+ q:[{q:'몇 살까지 바빈스키 양성이 정상인가요?',a:'1세 이하(넓게는 1~2세까지)는 정상이에요.'}],
+ study:{
+  dz:[`뇌에서 내려오는 신경길(UMN)이 상하면(뇌성마비, 뇌졸중, 척수 병변, 종양) 근육이 뻣뻣하고(경직), 반사가 과하고, 바빈스키가 양성이고, 클로누스가 나와요.`,`UMN과 LMN을 구별하는 게 중요해요. UMN은 뻣뻣하고 반사가 세고 위축이 적은 반면, LMN(근육으로 가는 아랫길)은 축 늘어지고 반사가 사라지고 근육이 빠지고 잔떨림이 있어요.`,`근육에 힘이 없는 아기(축 처진 아기)는 척수성근위축(SMA), 대사 병, 염색체 이상을 봐요.`,`한쪽만 이상하면 반신 마비처럼 한곳에 생긴 병변을 의심해요.`,`잘하던 게 안 되는 퇴행과 함께 UMN 징후가 있으면 신경이 퇴행하는 병을 봐요.`],
+  look:[`근육의 힘(수동으로 움직일 때 저항), 반사가 센지 약한지, 클로누스와 바빈스키를 봐요.`,`좌우 대칭, 근육이 빠졌는지, 잔떨림(LMN 단서)이 있는지 봐요.`,`자세와 움직임(가위처럼 다리가 꼬이는 걸음은 뇌성마비), 발달과 함께 봐요.`],
+  age:[`바빈스키는 1~2세까지 양성이 정상이에요(신경길이 아직 덜 여물어서).`,`아기 때 잠깐 나오는 약한 클로누스는 정상일 수 있어요(계속되거나 한쪽만 나오면 비정상).`,`뇌성마비는 흔히 아기 때 근육 긴장 이상, 발달 지연, 반사 비대칭으로 발견해요.`,`축 처진 아기(floppy infant)는 적극적으로 검사해야 해요.`]}},
+
+{n:20,id:'s20',pos:'stand',title:'팔다리·척추·관절·근육 (근골격)',sub:'"서 있다고 치고" · 기형·위축·마비·부종',
+ do:[`팔다리를 보고, 척추를 보고(세워서), 다리 길이와 무릎을 보고(걸려보게), 관절과 근육을 봐요.`],
+ tech:[`"서서 하는 진찰이라 서 있다고 치겠습니다" 하고 말해요.`,`다리 길이는 양쪽 골반뼈(장골능)에 손을 얹어 높이를 비교해요.`,`무릎은 "한번 걸어볼래?" 하고 걸려보게 해 O다리·X다리를 봐요.`,`척추는 세워서 잡고 옆으로 휘었는지(측만), 앞뒤로 휘었는지, 등에 갈라진 틈(이분척추)이 있는지 보고 만져서 아픈지 봐요.`],
+ say:[`팔다리와 척추, 관절, 근육을 보겠습니다(서 있다고 치고).`,`팔다리 뼈와 근육이 대칭이고 정상이며, 기형·위축·마비·부종이 없습니다.`,`척추 정렬이 정상이고 옆으로 휘거나 등에 갈라진 틈이 없으며 누를 때 아프거나 혹이 없습니다.`,`양쪽 다리 길이가 같고 O다리나 X다리가 없습니다.`,`관절이 붓거나 빨갛거나 아프지 않고 근육 긴장도가 정상입니다.`],
+ why:[`팔다리에서 볼 네 가지를 '기형·위축·마비·부종'이라고 외워요. O다리(1세 미만)에서 X다리(2~3세)로 가는 건 정상 발달 과정이에요. '이분척추'는 척추뼈가 안 닫힌 건데 등 가운데에 움푹 들어간 곳이나 털 뭉치가 단서예요.`],
+ norm:[`팔다리·척추·관절·근육이 정상이고, 척추가 안 휘었고, 다리 길이가 같으면 돼요.`],
+ q:[{q:'2~3세의 정상 다리 모양은요?',a:'X다리(외반슬)가 정상 발달 단계예요.'},{q:'팔다리에서 볼 네 가지는요?',a:'기형·위축·마비·부종이에요.'}],
+ study:{
+  dz:[`아기 고관절이 빠지는 발달성 고관절 이형성(DDH)은 다리 길이 차이, 엉덩이 주름의 비대칭으로 알 수 있어요.`,`아이가 절뚝거리면 나이별로 원인이 달라요. 갑자기 절면 일과성 활액막염, 열나고 못 디디면 화농성 관절염(응급), 4~8세는 Perthes병, 사춘기 비만 아이는 SCFE(대퇴골두가 미끄러지는 병)를 봐요.`,`관절이 붓고 빨갛고 뜨겁고 안 움직이면 화농성·반응성 관절염이나 소아 특발성 관절염(JIA)을 의심해요.`,`척추가 옆으로 휘는 측만증(사춘기에 흔함), 등에 갈라진 틈(이분척추, 움푹 들어간 곳·털 뭉치·지방 혹이 단서)을 봐요.`,`다리가 심하게 휘고 가슴뼈가 염주처럼 만져지면 구루병을 봐요.`,`근육에 힘이 없고 종아리가 굵으며 일어설 때 손으로 다리를 짚고 올라오면(Gower 징후) 듀센근이영양증을 의심해요.`,`외상이 여러 번이거나 이상한 부위에 골절이 있으면 학대나 뼈가 잘 부러지는 병(골형성부전)을 봐요.`],
+  look:[`걸음걸이(절뚝·가위걸음·발끝걸음), 다리 모양(O·X), 다리 길이, 엉덩이 주름을 봐요.`,`척추 정렬(앞으로 굽혀 측만 보기), 피부 단서(움푹·점), 관절 붓기·열감·움직임 범위를 봐요.`,`근육량과 긴장도, Gower 징후, 발 모양을 봐요.`,`못 디디는 아이가 열까지 나면 화농성 관절염이나 뼈 감염(골수염)을 가장 먼저 배제해요(응급).`],
+  age:[`다리 모양은 돌까지 O다리, 두 살쯤 곧음, 2~4세 X다리, 6~7세 어른 모양으로 변해요(다 정상이에요).`,`발달성 고관절 이형성은 갓난아기·아기 때 검사해요(엉덩이로 둔위로 태어났거나 여아·가족력이 위험요인).`,`절뚝거림의 원인은 나이별로 달라요. 유아는 일과성 활액막염, 4~8세는 Perthes병, 사춘기는 SCFE예요.`,`특발성 척추측만은 사춘기에 키 크는 시기에 진행해요.`]}},
+
+{n:21,id:'s21',pos:'stand',title:'심부건반사 (DTR)',sub:'주의를 딴 데로 돌린 뒤 · 힘줄 다섯 곳 두드리기',
+ do:[`아이의 주의를 딴 데로 돌린 뒤, 힘줄 다섯 곳을 작은 망치로 두드려요.`],
+ tech:[`"엄마 품에 편안히 앉아 있다고 치겠습니다" 하고, "저기 뽀로로 볼까?" 하며 주의를 돌려요.`,`힘줄을 직접 치지 말고, 엄지손가락을 힘줄 위에 댄 다음 그 손가락 위를 망치로 두드려요.`,`이두근·삼두근·상완요골근(팔), 그리고 무릎과 아킬레스건(다리)을 봐요.`],
+ say:[`반사를 보겠습니다(주의를 돌린 뒤). 팔의 세 곳과 무릎, 아킬레스건 반사가 모두 정상입니다.`],
+ why:[`'심부건반사(DTR)'는 힘줄을 치면 근육이 저절로 움찔하는 거예요. 반사가 너무 세면 위쪽 신경길(UMN) 문제, 너무 약하면 아래쪽 신경이나 근육 문제예요. 아이가 긴장하면 반사가 잘 안 나와서 주의를 딴 데로 돌려 근육을 풀어줘요.`],
+ norm:[`다섯 곳 반사가 양쪽 대칭으로 정상이면 돼요.`],
+ q:[{q:'반사 검사 때 왜 주의를 돌리나요?',a:'긴장을 풀어 반사가 잘 나오게 하려고요.'}],
+ study:{
+  dz:[`반사가 세고 클로누스·바빈스키가 같이 나오면 위쪽 신경길(UMN) 문제(뇌성마비·척수 병변)예요.`,`반대로 반사가 사라지거나 약하면 아래쪽 신경·말초신경·근육 문제, 소뇌, 갑상선기능저하를 보고, 갑자기 사라지면 길랑바레증후군을 의심해요.`,`좌우가 다르면 한곳에 생긴 병변(반신 마비·신경뿌리 병)을 봐요.`,`반사가 친 뒤 천천히 풀리면 갑상선기능저하를, 온몸이 축 늘어지면 척수성근위축 같은 병을 의심해요.`],
+  look:[`좌우 대칭과 세기, 반사가 번지는지, 클로누스·바빈스키가 같이 나오는지 봐요.`,`근육 힘·근긴장·위축과 함께 봐서 UMN인지 LMN인지 가려요.`,`발달과 자세와 함께 해석해요.`],
+  age:[`아기는 반사가 들쭉날쭉해서 주의를 돌리고 힘을 빼는 게 중요해요.`,`정상 아기도 약한 클로누스가 나올 수 있어요.`,`좌우가 다르거나 계속 과한 반사는 어느 나이든 비정상 신호예요.`]}},
+
+{n:22,id:'s22',pos:'stand',title:'소뇌 기능',sub:'두 살에 맞게 · 코 짚기와 손 뒤집기',
+ do:[`몸의 균형과 협응을 보는 소뇌 검사를 두 살에 맞게 해요.`],
+ tech:[`코 짚기는 "코 어딨지~ 선생님 손가락 어딨지~" 하며 손가락과 코를 왔다 갔다 짚게 해요.`,`손 뒤집기는 "선생님 따라 반짝반짝 해볼까~ 더 빨리도~" 하며 손을 빠르게 뒤집게 해요.`,`이게 안 되면 "잘 먹고 잘 돌아다니는 것으로 확인하겠습니다" 하고 말해도 돼요.`],
+ say:[`소뇌 기능을 보겠습니다. 두 살이라 일자걷기 대신 코 짚기와 손 뒤집기를 확인하겠습니다.`,`(어려우면) 잘 먹고 잘 돌아다녀 협응이 정상임을 확인하겠습니다.`,`이상으로 소아 신체검진을 마치겠습니다.`],
+ why:[`'소뇌'는 움직임을 정교하게 맞추고 균형을 잡는 곳이에요. 여기가 상하면 목표를 정확히 못 짚거나, 손을 빠르게 번갈아 못 움직여요. 두 살은 어른처럼 일자로 걷기를 시키기 어려워서 쉬운 검사로 대신해요.`],
+ norm:[`코 짚기와 손 뒤집기를 잘하거나, 잘 먹고 잘 돌아다니면 정상이에요.`],
+ q:[{q:'성인 소뇌검사를 두 살에 왜 못 쓰나요?',a:'일자걷기 같은 지시를 따라 하기 어려워서, 코 짚기·손 뒤집기나 평소 모습으로 대신해요.'}],
+ study:{
+  dz:[`갑자기 비틀거리며 못 걷는 급성 실조는 감염 후 소뇌염(수두 등 뒤에), 약물 중독, 길랑바레의 변형, 뒤쪽 머리의 종양(여기에 두통과 아침 구토가 더해지면 경고), 신경모세포종(눈이 춤추듯 움직임)을 봐요.`,`소뇌가 상하면 손이 떨리고, 목표를 지나치고, 빠른 동작을 못 하고, 눈이 떨리고, 넓은 보폭으로 비틀거리고, 말이 어눌해져요.`,`걸음이 이상할 때 소뇌(비틀)인지, 귀의 균형(어지럼)인지, 근육 약함인지, 중독인지 가려요.`,`잘하던 게 안 되는 퇴행과 함께 실조가 오면 신경이 퇴행하는 병을 봐요.`],
+  look:[`걸음(넓은 보폭·비틀)과 균형, 코 짚기의 정확도와 떨림을 봐요.`,`빠른 손 뒤집기, 눈 떨림, 말투, 앉고 서는 안정성을 봐요.`,`두통·구토·의식·뇌압 높은 신호(종양 경고)가 같이 있는지 봐요.`],
+  age:[`두 살은 지시를 따라 하기 어려워서 평소 모습(걸음·놀이·먹기)으로 대신해요.`,`걸음마기 아이의 걸음은 원래 넓은 보폭으로 불안정한 게 정상이고 점점 안정돼요.`,`잘 걷던 아이가 갑자기 못 걸으면 종양·중독·소뇌염을 찾는 응급 검사를 해요.`]}},
+];
+
+/* ====================== 렌더링 ====================== */
+const elSteps=document.getElementById('steps');
+const elNav=document.getElementById('stepnav');
+
+function ul(arr){return '<ul>'+arr.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
+function fld(cls,icon,label,inner){return `<div class="fld ${cls}"><h4>${icon} ${label}</h4>${inner}</div>`;}
+
+// 심화 블록: 각 항목을 독립 박스로 (HTML이 포함된 항목은 그대로 패스스루)
+function dzItems(arr){
+  return arr.map(x=>x.trimStart().startsWith('<')?x:`<div class="dz-item">${x}</div>`).join('');
+}
+function lookItems(arr){
+  return arr.map(x=>x.trimStart().startsWith('<')?x:`<div class="look-block">${x}</div>`).join('');
+}
+function ageItems(arr){
+  return arr.map(x=>x.trimStart().startsWith('<')?x:`<div class="age-block">${x}</div>`).join('');
+}
+
+STEPS.forEach(s=>{
+  const sayHtml=s.say.map(l=>`<div class="say-line">"${l}"</div>`).join('');
+  const qHtml=s.q.map(o=>`<div class="qa"><div class="qq">Q. ${o.q}</div><div class="aa">A. ${o.a}</div></div>`).join('');
+
+  // 심화 블록: 이미지·표 HTML 포함 데이터 패스스루 지원
+  const hasExtra = s.study.extra || '';
+  const studyHtml=
+    `<div class="study">
+       <div class="study-head">🔬 깊은 공부 · 관련된 병 · 무엇을 볼까 · 나이대별 특징 <span class="sc">▶</span></div>
+       <div class="study-body">
+         <div class="sfld dz"><div class="sfld-head">🧫 이 부위에서 나오는 병</div>${dzItems(s.study.dz)}</div>
+         <div class="sfld look"><div class="sfld-head">👁 무엇을 봐야 하나</div>${lookItems(s.study.look)}</div>
+         <div class="sfld age"><div class="sfld-head">📅 나이대별 특징</div>${ageItems(s.study.age)}</div>
+         ${hasExtra}
+       </div>
+     </div>`;
+
+  const body=
+    fld('do','🎬','내가 할 동작',ul(s.do))+
+    fld('tech','✋','손동작 자세히 (어떻게)',ul(s.tech))+
+    fld('say','🗣️','말할 대사 (그대로 읽기)',sayHtml)+
+    fld('why','💡','왜 하는지 (쉽게 풀어서)',ul(s.why))+
+    fld('norm','📊','정상은 이래요',ul(s.norm))+
+    fld('q','❓','나올 수 있는 질문',qHtml)+
+    studyHtml;
+
+  const div=document.createElement('div');
+  div.className='step'; div.id=s.id;
+  div.dataset.search=(s.title+' '+s.sub+' '+s.do.join(' ')+' '+s.tech.join(' ')+' '+s.say.join(' ')+' '+s.why.join(' ')+' '+s.q.map(o=>o.q+o.a).join(' ')+' '+s.study.dz.join(' ')+' '+s.study.look.join(' ')+' '+s.study.age.join(' ')).toLowerCase();
+  div.innerHTML=
+    `<div class="head">
+       <div class="num">${s.n}</div>
+       <div class="ttl">${s.title} ${POS[s.pos]}<small>${s.sub}</small></div>
+       <div class="chk" data-id="${s.id}" title="외웠으면 체크">✓</div>
+       <div class="caret">▶</div>
+     </div>
+     <div class="body">${body}</div>`;
+  elSteps.appendChild(div);
+  const a=document.createElement('a'); a.href='#'+s.id; a.textContent=s.n+'. '+s.title; elNav.appendChild(a);
+});
+
+/* 카드/공부 토글 */
+elSteps.addEventListener('click',e=>{
+  const chk=e.target.closest('.chk');
+  if(chk){e.stopPropagation();toggleDone(chk.dataset.id);return;}
+  const sh=e.target.closest('.study-head');
+  if(sh){e.stopPropagation();sh.parentElement.classList.toggle('open');return;}
+  const head=e.target.closest('.head');
+  if(head){head.parentElement.classList.toggle('open');}
+});
+
+/* 진도 저장 */
+const KEY='pe2_done_v1';
+let done=JSON.parse(localStorage.getItem(KEY)||'[]');
+function paint(){
+  STEPS.forEach(s=>{
+    const el=document.getElementById(s.id);
+    const on=done.includes(s.id);
+    el.classList.toggle('done',on);
+    el.querySelector('.chk').classList.toggle('on',on);
+  });
+  const n=done.length;
+  document.getElementById('pfill').style.width=(n/STEPS.length*100)+'%';
+  document.getElementById('pcount').textContent=`${n} / ${STEPS.length} 단계 완료`;
+}
+function toggleDone(id){
+  if(done.includes(id))done=done.filter(x=>x!==id); else done.push(id);
+  localStorage.setItem(KEY,JSON.stringify(done)); paint();
+}
+document.getElementById('resetBtn').onclick=()=>{done=[];localStorage.setItem(KEY,'[]');paint();};
+paint();
+
+/* 모두 펼치기 */
+let allOpen=false;
+document.getElementById('openAllBtn').onclick=function(){
+  allOpen=!allOpen;
+  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('open',allOpen));
+  this.textContent=allOpen?'⬆︎ 모두 접기':'⬇︎ 모두 펼치기';
+  this.classList.toggle('active',allOpen);
+};
+
+/* 공부 모두 펼치기 */
+let studyOpen=false;
+document.getElementById('studyAllBtn').onclick=function(){
+  studyOpen=!studyOpen;
+  document.querySelectorAll('.step').forEach(s=>{if(studyOpen)s.classList.add('open');});
+  document.querySelectorAll('.study').forEach(s=>s.classList.toggle('open',studyOpen));
+  this.textContent=studyOpen?'🔬 공부 접기':'🔬 공부 펼치기';
+  this.classList.toggle('active',studyOpen);
+};
+
+/* 실전연습(리허설) */
+document.getElementById('rehearseBtn').onclick=function(){
+  document.body.classList.toggle('rehearse');
+  this.classList.toggle('active');
+};
+
+/* 검색 (병 이름 포함) */
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.step').forEach(s=>{
+    const hit=!q||s.dataset.search.includes(q);
+    s.style.display=hit?'':'none';
+    if(q&&hit){
+      s.classList.add('open');
+      const st=s.querySelector('.study');
+      const inStudy=[...s.querySelectorAll('.study-body')].some(b=>b.textContent.toLowerCase().includes(q));
+      if(inStudy&&st)st.classList.add('open');
+    }
+  });
+});
+
+/* ── 탭 전환 ── */
+const TAB_GROUPS = {
+  't-steps':   ['stepnav','steps'],
+  't-overview':['p0','p1'],
+  't-ref':     ['pR'],
+  't-gloss':   ['gloss'],
+};
+function switchTab(tid){
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tid));
+  Object.keys(TAB_GROUPS).forEach(k=>{
+    const show=(k===tid);
+    TAB_GROUPS[k].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.style.display=show?'':'none';
+    });
+  });
+}
+document.querySelectorAll('.tabbar button').forEach(b=>{
+  b.addEventListener('click',()=>switchTab(b.dataset.tab));
+});
+// 초기: 단계 학습만 표시
+(function(){
+  ['p0','p1','gloss','pR'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none';});
+})();
+
+/* ── 카드 뷰 ── */
+let cardMode=false, curCard=0;
+const allStepEls=[...document.querySelectorAll('.step')];
+
+function buildCnSel(){
+  const sel=document.getElementById('cn-sel');
+  sel.innerHTML=STEPS.map((s,i)=>`<option value="${i}">${s.n}. ${s.title}</option>`).join('');
+  sel.addEventListener('change',()=>goCard(+sel.value));
+}
+function buildDots(){
+  const dots=document.getElementById('cn-dots');
+  dots.innerHTML=STEPS.map((_,i)=>`<div class="dot" data-i="${i}"></div>`).join('');
+  dots.addEventListener('click',e=>{
+    const d=e.target.closest('.dot');
+    if(d)goCard(+d.dataset.i);
+  });
+}
+function updateCardNav(){
+  document.getElementById('cn-sel').value=curCard;
+  document.getElementById('cn-prev').disabled=curCard===0;
+  document.getElementById('cn-next').disabled=curCard===STEPS.length-1;
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.classList.toggle('cur',i===curCard);
+    d.classList.toggle('done-dot',done.includes(STEPS[i].id));
+  });
+  allStepEls.forEach((el,i)=>{
+    el.classList.toggle('cur-card',i===curCard);
+    if(i===curCard)el.classList.add('open');
+  });
+}
+function goCard(n){
+  curCard=Math.max(0,Math.min(STEPS.length-1,n));
+  updateCardNav();
+  // 현재 탭이 t-steps인지 확인
+  const stepsPanel=document.getElementById('steps');
+  if(stepsPanel&&stepsPanel.style.display==='')stepsPanel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('cn-prev').onclick=()=>goCard(curCard-1);
+document.getElementById('cn-next').onclick=()=>goCard(curCard+1);
+document.addEventListener('keydown',e=>{
+  if(!cardMode)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')goCard(curCard+1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')goCard(curCard-1);
+});
+
+document.getElementById('cardViewBtn').onclick=function(){
+  cardMode=!cardMode;
+  document.body.classList.toggle('cardview',cardMode);
+  this.classList.toggle('active',cardMode);
+  this.textContent=cardMode?'🃏 목록보기':'🃏 카드모드';
+  if(cardMode){
+    switchTab('t-steps');
+    const tabH=document.querySelector('.tabbar').offsetHeight;
+    const toolH=document.querySelector('.toolbar').offsetHeight;
+    document.documentElement.style.setProperty('--cv-tab-h',tabH+'px');
+    document.documentElement.style.setProperty('--cv-head-h',(tabH+toolH)+'px');
+    if(!document.getElementById('cn-sel').options.length){buildCnSel();buildDots();}
+    updateCardNav();
+  } else {
+    window.scrollTo(0,0);
+  }
+};
+
+// 진도 paint 함수에 dot 갱신 연동
+const origPaint=paint;
+paint=function(){origPaint();if(cardMode)document.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('done-dot',done.includes(STEPS[i].id));});};
+
+/* ── 용어 팝업 ── */
+const TERMS={
+  'tanner':{ title:'Tanner 성성숙도 단계', body:`
+    <p>1962년 영국 소아과의사 James Tanner가 체계화한 사춘기 발달 분류예요. 여아는 유방과 음모, 남아는 고환·음경·음모를 기준으로 1기(사춘기 전)부터 5기(성인형)까지 5단계로 나눠요. 사춘기 진행 속도를 객관화하고 성조숙증·지발사춘기를 판별하는 임상 기준이에요.</p>
+    <p><b>여아 — 유방 발달 (Thelarche)</b></p>
+    <table><tr><th>단계</th><th>유방 소견</th><th>평균 나이</th></tr>
+    <tr><td>1기</td><td>사춘기 전. 유두만 돌출, 유방 발육 없음</td><td>—</td></tr>
+    <tr><td>2기</td><td>유방봉우리(breast bud) 출현. 유륜 지름 증가</td><td>약 9~11세</td></tr>
+    <tr><td>3기</td><td>유방과 유륜 모두 계속 커짐. 경계 구분 없음</td><td>약 11~12세</td></tr>
+    <tr><td>4기</td><td>유륜과 유두가 유방 위로 2차 돌출 (secondary mound)</td><td>약 12~13세</td></tr>
+    <tr><td>5기</td><td>성인형. 유륜이 유방 윤곽 안으로 다시 들어감</td><td>약 14~15세</td></tr></table>
+    <p><b>남아 — 고환·음경 발달 (Gonadarche)</b></p>
+    <table><tr><th>단계</th><th>고환 부피</th><th>변화</th><th>평균 나이</th></tr>
+    <tr><td>1기</td><td>4 mL 미만</td><td>변화 없음</td><td>—</td></tr>
+    <tr><td>2기</td><td>4~8 mL</td><td>음낭 피부 얇아지고 붉어짐</td><td>약 9~11세</td></tr>
+    <tr><td>3기</td><td>8~15 mL</td><td>음경 길이 증가</td><td>약 11~13세</td></tr>
+    <tr><td>4기</td><td>15~25 mL</td><td>음경 길이·폭 증가, 음낭 색소침착</td><td>약 13~14세</td></tr>
+    <tr><td>5기</td><td>25 mL 이상</td><td>성인형</td><td>약 14~17세</td></tr></table>
+    <p><b>음모 발달 (Pubarche) — 남녀 공통</b>: 1기 없음 → 2기 가는 솜털(음순/음낭 주위) → 3기 거칠고 짙어짐(치골 위까지) → 4기 성인형(대퇴 미확산) → 5기 대퇴 내측까지 확산</p>
+    <p><b>성조숙증 기준:</b> 여아 8세 미만, 남아 9세 미만에서 Tanner 2기 변화가 시작되면 성조숙증이에요. 두 살 아이는 당연히 1기가 정상이에요. 고환 부피는 Prader 오케이드메터(orchidometer — 타원형 비드 세트)로 측정해요.</p>`},
+  'dtr':{ title:'DTR — 심부건반사 (Deep Tendon Reflex)', body:`
+    <p>힘줄을 해머로 두드리면 근방추(muscle spindle)가 늘어남을 감지하고, 감각 신호가 척수로 들어가 운동 신경을 자극해서 근육이 반사적으로 수축해요. 이 반사 궁(reflex arc)이 제대로 작동하는지 봐요. 상위 운동신경원(UMN)이 반사를 억제하고, 하위 운동신경원(LMN)이 반사를 실행해요.</p>
+    <table><tr><th>등급</th><th>반응</th><th>의미</th></tr>
+    <tr><td>0</td><td>촉진법 써도 반응 없음</td><td>말초 신경·근육 손상(LMN 또는 근병증)</td></tr>
+    <tr><td>1+</td><td>감소. Jendrassik 촉진 필요</td><td>LMN 병변 가능</td></tr>
+    <tr><td>2+</td><td>정상</td><td>정상</td></tr>
+    <tr><td>3+</td><td>활발. 인접 근육도 방사 수축</td><td>UMN 이상 가능, 경계</td></tr>
+    <tr><td>4+</td><td>매우 항진 + 클로누스 동반</td><td>UMN 병변(뇌·척수) 강력 의심</td></tr></table>
+    <p><b>주요 검사 부위와 신경 분절</b></p>
+    <table><tr><th>반사</th><th>부위</th><th>분절</th></tr>
+    <tr><td>슬개건 (Patellar)</td><td>슬개골 바로 아래 인대</td><td>L3–L4</td></tr>
+    <tr><td>아킬레스건 (Achilles)</td><td>발꿈치 뒤 아킬레스건</td><td>S1–S2</td></tr>
+    <tr><td>이두근 (Biceps)</td><td>팔꿈치 굴곡부 이두건</td><td>C5–C6</td></tr>
+    <tr><td>삼두근 (Triceps)</td><td>팔꿈치 위 삼두건</td><td>C7–C8</td></tr>
+    <tr><td>요골반사 (Brachioradialis)</td><td>요골 원위 1/3</td><td>C6</td></tr></table>
+    <p><b>Jendrassik 촉진법:</b> 반사가 잘 안 나올 때 환자에게 양손 손가락을 서로 반대 방향으로 잡아당기게 하면서 검사해요. 근육 긴장이 분산되어 반사가 더 잘 나와요.</p>
+    <p style="font-size:12px;color:var(--dim)">소아는 DTR이 약간 항진돼 있어도 정상이에요. 좌우 비대칭이 더 의미 있는 이상 소견이에요.</p>`},
+  'kernig':{ title:'Kernig 징후 — 수막자극징후', body:`
+    <p>1882년 러시아 신경과의사 Vladimir Kernig이 기술했어요. 수막(뇌와 척수를 싸는 막)이 염증으로 자극받으면, 다리를 펼 때 염증 있는 신경근이 당겨지는 것을 막으려는 반사가 나타나요.</p>
+    <p><b>검사 방법:</b> 환자를 반듯이 눕히고 고관절·무릎을 각각 90°로 굽혀요. 이 자세에서 무릎을 서서히 펴려 할 때, 135° 이상 신전시키지 못하고 저항이 생기거나 통증이 있으면 양성이에요.</p>
+    <p><b>기전:</b> 수막이 자극되면 경막과 신경근이 예민해져요. 무릎을 펴면 좌골신경이 당겨지고, 이로 인해 염증이 있는 요추 신경근이 압박되어 경련성 저항이 생겨요.</p>
+    <p><b>수막자극징후 3종 비교</b></p>
+    <table><tr><th>징후</th><th>검사</th><th>양성</th><th>민감도</th></tr>
+    <tr><td>목 강직</td><td>목 앞으로 굽히기</td><td>턱이 가슴에 닿지 않음</td><td>~30%</td></tr>
+    <tr><td>Kernig</td><td>고관절 90° + 무릎 신전</td><td>135° 이상 불가 + 통증</td><td>~27%</td></tr>
+    <tr><td>Brudzinski</td><td>목 앞으로 굽히기</td><td>양 무릎·고관절 저절로 굴곡</td><td>~25%</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">민감도가 낮아서 음성이어도 수막염을 배제할 수 없어요. 의심되면 즉시 LP(요추 천자)가 필요해요.</p>`},
+  'brudzinski':{ title:'Brudzinski 징후 — 수막자극징후', body:`
+    <p>1909년 폴란드 소아과의사 Józef Brudziński이 기술했어요. 목을 굽히면 다리가 따라 구부러지는 반응으로, 수막 자극의 징후예요.</p>
+    <p><b>경부형 검사 (가장 흔히 사용):</b> 환자를 반듯이 눕혀요. 한 손으로 가슴을 고정하고, 다른 손으로 목 뒤를 받쳐 고개를 앞으로 천천히 굽혀요. 이때 양쪽 고관절과 무릎이 저절로 구부러지면 양성이에요.</p>
+    <p><b>기전:</b> 목을 굽히면 염증이 있는 수막과 경막이 당겨져요. 이 자극을 줄이려고 척수신경을 짧게 만들기 위해 하지의 고관절·무릎 굴곡 반사가 자동으로 일어나는 거예요.</p>
+    <table><tr><th>유형</th><th>자극</th><th>반응</th></tr>
+    <tr><td>경부형</td><td>목을 앞으로 굽힘</td><td>양 무릎·고관절 굴곡</td></tr>
+    <tr><td>치골형</td><td>치골결합 눌러 누름</td><td>양 무릎·고관절 굴곡</td></tr>
+    <tr><td>협부형</td><td>뺨을 누름</td><td>양팔 어깨 올림 + 팔꿈치 굴곡</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">Kernig·Brudzinski 모두 음성이어도 임상 판단을 우선해요. 발열+두통+목 뻣뻣함 있으면 즉시 LP.</p>`},
+  'babinski':{ title:'Babinski 반사 (족저 반사)', body:`
+    <p>1896년 프랑스 신경과의사 Joseph Babinski가 기술했어요. 피라미드로(corticospinal tract — 대뇌에서 척수로 내려오는 운동 신경 경로)가 제대로 기능하는지 보는 반사예요.</p>
+    <p><b>검사 방법:</b> 발바닥 외측 가장자리를 발꿈치에서 발가락 방향으로 뾰족하지 않은 물체로 천천히 긁어요. 청진기 끝이나 설압자를 주로 써요.</p>
+    <table><tr><th>반응</th><th>이름</th><th>의미</th></tr>
+    <tr><td>엄지 발가락 등쪽 신전 + 나머지 발가락 부채꼴 벌어짐</td><td>Babinski 양성</td><td>2세 이전: 정상 / 2세 이후: UMN 병변 강력 의심</td></tr>
+    <tr><td>엄지 발가락 발바닥쪽 굴곡</td><td>Babinski 음성</td><td>모든 나이에서 정상</td></tr></table>
+    <p><b>왜 아기는 양성이 정상인가:</b> 피라미드로(corticospinal tract)는 태어날 때 수초화(myelination)가 완성되지 않아요. 수초화는 생후 18~24개월에 완성되는데, 그 전까지는 UMN의 억제 기능이 약해서 원시적인 신전 반응이 나와요.</p>
+    <p><b>같은 UMN 병변을 보는 관련 반사</b></p>
+    <table><tr><th>이름</th><th>자극 부위</th></tr>
+    <tr><td>Chaddock 반사</td><td>발꿈치 외측을 긁음</td></tr>
+    <tr><td>Oppenheim 반사</td><td>경골 앞쪽을 손가락으로 강하게 누르며 내려옴</td></tr>
+    <tr><td>Gordon 반사</td><td>종아리 근육을 꽉 쥠</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">두 살 아이는 Babinski 양성이 정상이에요. 2세 이상에서 양성이거나 한쪽만 비대칭이면 신경과 협진이 필요해요.</p>`},
+  'moro':{ title:'모로 반사 (Moro Reflex)', body:`
+    <p>1918년 오스트리아 소아과의사 Ernst Moro가 기술했어요. 갑작스러운 자극(머리를 뒤로 기울이거나 큰 소리)에 반응해 팔을 벌렸다가 모으는 원시 반사예요. 신생아의 신경계가 온전한지를 확인해요.</p>
+    <p><b>검사 방법:</b> 아기를 반쯤 세워 앉힌 자세로 안고, 머리를 손으로 받치다가 갑자기 5~10 cm 정도 놓아 머리가 뒤로 기울게 해요. 또는 아기가 누운 검사대를 손바닥으로 쳐서 진동을 줘요.</p>
+    <p><b>정상 반응 4단계</b></p>
+    <table><tr><th>단계</th><th>동작</th></tr>
+    <tr><td>1</td><td>양팔 외전(벌림) + 신전(펼침)</td></tr>
+    <tr><td>2</td><td>손가락을 쫙 펼침</td></tr>
+    <tr><td>3</td><td>양팔 내전(모음) + 굴곡 — 마치 안는 동작</td></tr>
+    <tr><td>4</td><td>울음 (선택적)</td></tr></table>
+    <table><tr><th>소견</th><th>의미</th></tr>
+    <tr><td>생후 4~6개월 이후에도 지속</td><td>뇌 이상 의심</td></tr>
+    <tr><td>양쪽 모두 없음</td><td>심각한 뇌 손상, 척수 손상 의심</td></tr>
+    <tr><td>한쪽만 반응 없음</td><td>해당 쪽 상완신경총 손상: Erb 마비(C5–C6), Klumpke 마비(C7–T1), 또는 빗장뼈 골절</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">양쪽 대칭 여부가 가장 중요해요. 한쪽 반응이 없으면 Moro가 끝난 뒤 팔 전체를 관찰해요.</p>`},
+  'korotkoff':{ title:'Korotkoff 소리 — 혈압 측정 원리', body:`
+    <p>1905년 러시아 외과의사 Nikolai Korotkoff가 발견했어요. 혈압 커프로 동맥을 막았다가 서서히 풀 때 청진기로 들리는 소리를 5단계로 분류한 거예요. 소리가 생기는 이유: 막혀있던 동맥이 열리면서 혈류가 층류(laminar flow)에서 난류(turbulent flow)로 바뀌어요.</p>
+    <table><tr><th>단계</th><th>소리 성질</th><th>의미</th></tr>
+    <tr><td>Phase I</td><td>처음 들리는 명확하고 탁탁 두드리는 소리</td><td>수축기 혈압</td></tr>
+    <tr><td>Phase II</td><td>부드럽고 길게 스치는 소리. 간혹 Auscultatory gap(소리 없어짐)</td><td>—</td></tr>
+    <tr><td>Phase III</td><td>다시 명확하고 크게 들림</td><td>—</td></tr>
+    <tr><td>Phase IV</td><td>소리가 갑자기 낮고 부드럽게 변함 (muffling)</td><td>소아 이완기 (Phase V가 0이면 이걸 씀)</td></tr>
+    <tr><td>Phase V</td><td>소리가 완전히 사라짐</td><td>이완기 혈압 (성인 및 소아 1차 기준)</td></tr></table>
+    <p><b>소아 특이점:</b> 소아에서는 Phase V가 0 mmHg까지 내려가도 소리가 사라지지 않는 경우가 있어요. 이런 경우에는 Phase IV를 이완기 혈압으로 기록해요.</p>
+    <p><b>두 살 정상 혈압:</b> 수축기 85~100 / 이완기 55~65 mmHg. 성별·나이·키 기준 95th percentile 이상이면 고혈압이에요.</p>
+    <p style="font-size:12px;color:var(--dim)">Auscultatory gap: Phase I 이후 소리가 잠시 사라졌다가 다시 들리는 현상. 고혈압 환자에서 흔해요. 이 구간을 Phase V로 오인하면 혈압을 낮게 읽어요.</p>`},
+  'chvostek':{ title:'Chvostek 징후 — 저칼슘혈증 신경 과민', body:`
+    <p>1876년 오스트리아 외과의사 Franz Chvostek이 기술했어요. 혈중 칼슘이 낮으면 신경이 작은 자극에도 과도하게 반응하는 것을 이용해요.</p>
+    <p><b>검사 위치:</b> 귀 앞 광대뼈 바로 아래(이근협골궁 교차 지점) — 안면신경의 buccal branch가 피부 바로 아래를 지나는 자리예요. 손가락 끝으로 가볍게 두드려요. 같은 쪽 입꼬리, 코, 눈꺼풀 근육이 수축하면 양성이에요.</p>
+    <p><b>기전:</b> 칼슘이온(Ca²⁺)은 신경 세포막을 안정시켜요. Ca²⁺가 감소하면 신경 세포막의 역치가 낮아져서 약한 자극에도 활동 전위(action potential)가 발생해 안면 근육이 경련해요.</p>
+    <p><b>저칼슘혈증의 다른 징후</b></p>
+    <table><tr><th>징후</th><th>방법</th><th>반응</th></tr>
+    <tr><td>Chvostek</td><td>안면신경 두드리기</td><td>안면근 수축</td></tr>
+    <tr><td>Trousseau</td><td>혈압 커프를 수축기+20 mmHg로 3분 유지</td><td>손·손목 경련(Carpal spasm)</td></tr>
+    <tr><td>Hyperreflexia</td><td>DTR 검사</td><td>반사 항진</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">신생아는 Chvostek 양성이어도 정상일 수 있어요(위양성 25~50%). Trousseau 징후가 더 특이도가 높아요.</p>`},
+  'ortolani':{ title:'Ortolani · Barlow · Galeazzi — 고관절 검사 3종', body:`
+    <p>신생아기에 고관절이 비구(소켓)에 제대로 맞물려 있는지 확인하는 검사예요. DDH(발달성 고관절 이형성)를 조기 발견하기 위해 모든 신생아에게 시행해요.</p>
+    <p><b>Ortolani 검사 (1937):</b> 탈구된 고관절을 정복(환원)하는 검사예요. 아기를 반듯이 눕히고 고관절·무릎을 90°로 굽혀요. 검사자는 엄지를 대퇴 내측에, 중지·약지를 대전자(greater trochanter) 위에 놓아요. 고관절을 부드럽게 <b>외전(벌리면서) + 들어올리면</b>, 탈구된 대퇴골두가 비구 안으로 들어가며 <b>clunk</b>(탁 느낌)가 나요.</p>
+    <p><b>Barlow 검사 (1962):</b> 정복된 고관절을 탈구시키는 검사예요. 반대 방향으로, 고관절을 <b>내전(모으면서) + 아래로 누르면</b> 대퇴골두가 비구에서 빠져나오며 clunk가 나요.</p>
+    <p><b>Galeazzi 검사 (Allis 징후):</b> 아기를 눕혀 두 무릎을 같이 굽히고, 두 발을 나란히 놓았을 때 한쪽 무릎이 다른 쪽보다 낮으면 양성이에요. 3개월 이상 아기에서 유용해요.</p>
+    <table><tr><th>소리</th><th>의미</th></tr>
+    <tr><td>Clunk (탁! — 확실한 느낌)</td><td>의미 있음. 대퇴골두 이동. DDH 양성.</td></tr>
+    <tr><td>Click (딸깍 — 가느다란 소리)</td><td>대부분 무의미. 힘줄·인대 소리. 추적 관찰.</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">Ortolani/Barlow는 생후 2~3개월 이내에 가장 유용해요. 이후엔 근육이 단축되어 탈구된 채로 굳어버려 움직임이 느껴지지 않을 수 있어요. 늦게 발견할수록 치료(하네스→수술)가 복잡해요.</p>`},
+  'ddh':{ title:'DDH — 발달성 고관절 이형성', body:`
+    <p>고관절 소켓(비구, acetabulum)이 얕거나 불안정해서 대퇴골두(femoral head)가 정상 위치에서 부분 또는 완전히 벗어나는 상태예요. 태어난 후에도 발생·변화할 수 있다는 걸 반영해 '발달성'이라고 해요.</p>
+    <table><tr><th>위험인자</th><th>내용</th></tr>
+    <tr><td>성별</td><td>여아가 남아보다 4~6배 많음 (여성 호르몬이 인대 이완↑)</td></tr>
+    <tr><td>태위</td><td>둔위(breech) 분만 시 위험 6배</td></tr>
+    <tr><td>가족력</td><td>부모 DDH 있으면 위험 4배</td></tr>
+    <tr><td>기타</td><td>첫째, 양수 과소, 사경(torticollis)과 동반 多</td></tr></table>
+    <p><b>치료:</b> 생후 6개월 이전 발견 시 파블릭 하네스(Pavlik harness)로 고관절을 굴곡·외전 위치로 고정하면 90% 이상 자연 정복돼요. 6개월 이후엔 도수정복·석고 고정, 1세 이후엔 수술이 필요할 수 있어요.</p>
+    <p style="font-size:12px;color:var(--dim)">초음파로 생후 6주에 스크리닝하는 것이 표준이에요(Graf 분류). 위험인자가 있으면 이학적 검사가 정상이어도 초음파 시행해요.</p>`},
+  'asd-vsd-pda':{ title:'ASD · VSD · PDA — 선천 심장 기형 3종', body:`
+    <p>소아 심장 잡음의 가장 흔한 원인이에요. 모두 심장 내 또는 대혈관 사이의 비정상 연결(단락, shunt)로 인해 잡음이 발생해요.</p>
+    <p><b>VSD (심실 중격 결손) — 가장 흔한 선천 심장 기형:</b> 좌심실과 우심실 사이 벽에 구멍이에요. 압력이 높은 좌심실에서 우심실로 혈액이 새어요(좌→우 단락). 거친(harsh) 전수축기(holosystolic) 잡음이 좌하 흉골연(left lower sternal border)에서 들려요. 작은 VSD는 자연 폐쇄되기도 해요.</p>
+    <p><b>ASD (심방 중격 결손):</b> 좌심방과 우심방 사이 벽에 구멍이에요. 특징적 소견은 <b>S2의 고정 분열(fixed splitting)</b>이에요 — 보통은 숨쉬기에 따라 변하는 S2 분열음이, ASD에서는 호기·흡기 무관하게 항상 고정돼 들려요.</p>
+    <p><b>PDA (동맥관 개존):</b> 대동맥과 폐동맥을 연결하는 태아기 혈관이 출생 후에도 닫히지 않은 거예요. 수축기·이완기 내내 흐름이 생겨서 <b>기계음 연속 잡음(machinery murmur)</b>이 특징이에요. 미숙아에서 특히 흔해요.</p>
+    <table><tr><th>기형</th><th>위치</th><th>잡음 시기</th><th>특징</th></tr>
+    <tr><td>VSD</td><td>심실 사이</td><td>전수축기</td><td>거칠고 강한 잡음, 좌하흉골연</td></tr>
+    <tr><td>ASD</td><td>심방 사이</td><td>수축기</td><td>S2 고정 분열</td></tr>
+    <tr><td>PDA</td><td>대동맥-폐동맥</td><td>연속(수축+이완)</td><td>기계음, 좌 쇄골하</td></tr></table>`},
+  'crt':{ title:'CRT — 모세혈관 재충혈 시간', body:`
+    <p>손가락 끝이나 손톱 아래 모세혈관 순환이 얼마나 빠른지 보는 검사예요. 말초 혈류와 심장 박출량을 간접적으로 평가해요.</p>
+    <p><b>검사 방법:</b> 손톱 끝(또는 이마, 무릎, 흉골) 피부를 <b>5초간 눌러</b> 하얗게 만든 다음, 뗀 후 분홍색으로 돌아오는 시간을 재요. 심장보다 높이 올린 상태(손을 심장 위로)에서 재야 정확해요.</p>
+    <table><tr><th>결과</th><th>의미</th></tr>
+    <tr><td>3초 이내</td><td>정상</td></tr>
+    <tr><td>3초 이상</td><td>말초 혈류 감소 — 탈수, 쇼크, 저체온, 심부전 의심</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">추운 환경에서는 혈관이 수축해 CRT가 늘어나요. 반드시 따뜻한 환경에서 측정해야 해요.</p>`},
+  'cvat':{ title:'CVAT — 늑골척추각 압통', body:`
+    <p>신장과 요관이 있는 위치를 간접적으로 두드려 통증을 유발해 신우신염 등 상부 요로 감염을 진단하는 검사예요.</p>
+    <p><b>검사 방법:</b> 환자를 앉히거나 엎드리게 해요. 등 쪽에서 12번 갈비뼈와 척추의 교차점(늑골척추각 — 신장이 있는 자리) 위를 <b>주먹 측면으로 탁탁 두드려요</b>(fist percussion). 같은 쪽에 통증이 있으면 양성이에요.</p>
+    <p><b>의미:</b> 양성이면 신우신염(요로감염이 신장까지 올라온 것), 요관 결석, 또는 신장 주위 농양을 의심해요. 단순 방광염(하부 요로 감염)에서는 CVAT가 음성이에요. CVAT 양성은 감염이 상부까지 퍼졌다는 신호예요.</p>`},
+
+  /* ─── 새로 추가된 항목 ─── */
+  'neckstiffness':{ title:'경부강직 (Nuchal Rigidity) — 수막자극징후', body:`
+    <p>목이 앞으로 굽혀지는 것에 저항이 생기는 상태예요. 수막(뇌와 척수를 싸는 막)이 염증으로 자극받으면 목 굴곡 시 통증이 생겨 자연스럽게 저항이 생겨요.</p>
+    <p><b>검사 방법:</b> 환자를 반듯이 눕혀요(베개 없이). 검사자가 한 손을 뒤통수 아래에 넣고, 부드럽게 앞으로 고개를 굽혀요. 정상이라면 턱이 가슴에 닿아야 해요. 저항이 있어 굽히지 못하거나, 굽힐 때 통증을 호소하면 양성이에요.</p>
+    <p><b>수막염 3대 징후</b></p>
+    <table><tr><th>징후</th><th>양성 기준</th></tr>
+    <tr><td>경부강직</td><td>목을 굽힐 때 저항 + 통증</td></tr>
+    <tr><td>Kernig 징후</td><td>무릎 135° 이상 신전 불가</td></tr>
+    <tr><td>Brudzinski 징후</td><td>목 굽히면 무릎·고관절 저절로 굴곡</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">세 징후 모두 민감도가 낮아요(각각 25~30%). 음성이라도 수막염이 완전히 배제되지 않아요. 발열 + 두통 + 목 뻣뻣함이 있으면 즉시 LP(요추 천자)가 필요해요.</p>`},
+
+  'cn':{ title:'뇌신경 12개 (Cranial Nerves I~XII)', body:`
+    <p>뇌에서 직접 나오는 12쌍의 신경이에요. 운동(Motor), 감각(Sensory), 또는 두 기능을 모두 담당(Mixed)해요.</p>
+    <table><tr><th>번호</th><th>이름</th><th>종류</th><th>기능</th><th>검사법</th></tr>
+    <tr><td>I</td><td>후신경 (Olfactory)</td><td>감각</td><td>냄새</td><td>각 콧구멍별 냄새 맡기</td></tr>
+    <tr><td>II</td><td>시신경 (Optic)</td><td>감각</td><td>시각</td><td>시력, 시야, 동공 빛 반사(구심로)</td></tr>
+    <tr><td>III</td><td>동안신경 (Oculomotor)</td><td>운동+자율</td><td>안구 내·위·아래 운동, 동공 수축, 안검 올림</td><td>안구 움직임(H-test), 동공 반사(원심로), 안검하수 확인</td></tr>
+    <tr><td>IV</td><td>활차신경 (Trochlear)</td><td>운동</td><td>안구 하내측 운동 (상사근)</td><td>코 쪽 아래로 보기</td></tr>
+    <tr><td>V</td><td>삼차신경 (Trigeminal)</td><td>혼합</td><td>안면 감각 3분지 + 저작근 운동</td><td>면봉으로 이마/뺨/턱 감각, 이갈기(관자근·교근 촉진)</td></tr>
+    <tr><td>VI</td><td>외전신경 (Abducens)</td><td>운동</td><td>안구 외측 운동 (외직근)</td><td>바깥쪽으로 보기</td></tr>
+    <tr><td>VII</td><td>안면신경 (Facial)</td><td>혼합</td><td>표정근 운동, 혀 앞 2/3 미각, 눈물·침 분비</td><td>이마 주름, 눈 감기, 뺨 부풀기, 이 드러내기</td></tr>
+    <tr><td>VIII</td><td>청각전정신경 (Vestibulocochlear)</td><td>감각</td><td>청각 + 평형</td><td>손가락 비비기, Rinne·Weber 검사</td></tr>
+    <tr><td>IX</td><td>설인신경 (Glossopharyngeal)</td><td>혼합</td><td>혀 뒤 1/3 미각·감각, 인두 감각, 이하선 분비</td><td>GAG 반사(IX·X 같이 봄)</td></tr>
+    <tr><td>X</td><td>미주신경 (Vagus)</td><td>혼합</td><td>인두·후두 운동, 내장 자율신경</td><td>"아~" 발성 시 구개수 중앙 유지 확인</td></tr>
+    <tr><td>XI</td><td>부신경 (Accessory)</td><td>운동</td><td>흉쇄유돌근·승모근</td><td>고개 돌리기(흉쇄유돌근), 어깨 으쓱(승모근) 저항</td></tr>
+    <tr><td>XII</td><td>설하신경 (Hypoglossal)</td><td>운동</td><td>혀 근육 운동</td><td>혀 내밀기 — 병변 쪽으로 편위</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">암기법 (첫 글자): "Oh Oh Oh To Touch And Feel Very Good Velvet, AH!"</p>`},
+
+  'clonus':{ title:'클로누스 (Clonus)', body:`
+    <p>빠른 수동 신전 자극에 반응해 근육이 리드미컬하게 수축·이완을 반복하는 현상이에요. UMN(상위 운동신경원) 병변이 있을 때 억제 기능이 떨어져서 근방추 반사가 과도하게 항진된 결과예요.</p>
+    <p><b>발목 클로누스 검사:</b> 환자를 눕히고 무릎을 약간 굽힌 뒤, 발을 잡고 갑자기 빠르게 등쪽 굴곡(dorsiflexion) 시켜 그 자세를 유지해요. 발목이 저절로 빠르게 수축·이완을 반복하면 양성이에요.</p>
+    <table><tr><th>지속 횟수</th><th>의미</th></tr>
+    <tr><td>1~4회 (소진 클로누스)</td><td>정상 변이일 수 있음</td></tr>
+    <tr><td>5회 이상 (지속 클로누스)</td><td>비정상 — UMN 병변 강력 의심</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">DTR 4+와 함께 나타나면 거의 확실한 UMN 이상이에요. Babinski 양성과 함께 묶어 해석해요.</p>`},
+
+  'cremasteric':{ title:'고환거근반사 (Cremasteric Reflex)', body:`
+    <p>대퇴 내측 피부를 긁으면 같은 쪽 고환이 위로 올라가는 반사예요. 생식대퇴신경(genitofemoral nerve, L1–L2)의 생식분지가 관여해요.</p>
+    <p><b>검사 방법:</b> 소년을 세우거나 눕혀요. 설압자나 손가락으로 대퇴 내측 상부 피부를 가볍게 위에서 아래로 긁어요. 같은 쪽 고환이 상승하면 정상(양성)이에요.</p>
+    <p><b>중요한 이유 — 응급 상황 감별:</b></p>
+    <table><tr><th>상황</th><th>Cremasteric reflex</th></tr>
+    <tr><td>정상</td><td>양성 (있음)</td></tr>
+    <tr><td>고환 비틀림 (torsion)</td><td>음성 (없음) — 응급!</td></tr>
+    <tr><td>부고환염</td><td>보통 양성 유지</td></tr></table>
+    <p>고환이 갑자기 아프고 부어오르는 소년에게 cremasteric reflex가 없다면 고환 비틀림 가능성이 매우 높아요. <b>6시간 내 수술</b>하지 않으면 고환이 괴사해요. 즉시 응급실로!</p>`},
+
+  'hydrocele':{ title:'음낭수종 (Hydrocele)', body:`
+    <p>고환 주위 공간(tunica vaginalis)에 액체가 고인 상태예요. 음낭이 부드럽게 부어 보이지만 통증은 없어요.</p>
+    <table><tr><th>종류</th><th>특징</th><th>자연 경과</th></tr>
+    <tr><td>교통성(Communicating)</td><td>복강과 연결. 낮에 커지고 밤에 줄어듦</td><td>대부분 첫 1년 내 자연 소실</td></tr>
+    <tr><td>비교통성(Non-communicating)</td><td>복강과 분리. 크기 변화 없음</td><td>보통 자연 소실</td></tr></table>
+    <p><b>진단 — 투조시험 (Transillumination):</b> 어두운 방에서 손전등을 음낭에 갖다 대면, 액체로 차 있기 때문에 빛이 통과해 음낭이 붉게 밝아요. 이걸 투조시험(transillumination) 양성이라고 해요.</p>
+    <p><b>감별:</b> 서혜부 탈장(hernia)과 감별이 중요해요. 탈장은 투조시험 음성(장이 들어있어 빛을 막음), 음낭 위 내부 서혜부고리까지 만져져요.</p>`},
+
+  'turner':{ title:'Turner 증후군 (45,X)', body:`
+    <p>여자아이에서 X 염색체 하나가 없거나 일부 없는 상태예요(45,X 또는 모자이크). 출생 여아 1,000명당 약 1명이에요.</p>
+    <table><tr><th>부위</th><th>소견</th></tr>
+    <tr><td>키</td><td>성장 부진. 치료 없이 성인 평균 키 약 143 cm</td></tr>
+    <tr><td>목</td><td>물갈퀴 목(Webbed neck), 낮은 후발제(low posterior hairline)</td></tr>
+    <tr><td>가슴</td><td>방패 가슴(Shield chest), 유두 간격 넓음</td></tr>
+    <tr><td>팔</td><td>팔꿈치 외반(Cubitus valgus)</td></tr>
+    <tr><td>심장</td><td>이엽 대동맥판(Bicuspid aortic valve), 대동맥 축착(Coarctation) 흔함</td></tr>
+    <tr><td>신장</td><td>말굽신장(Horseshoe kidney)</td></tr>
+    <tr><td>생식</td><td>원발성 무월경, 불임 (난소가 섬유화됨)</td></tr></table>
+    <p><b>치료:</b> 성장 호르몬(GH)으로 키 증가. 에스트로겐 보충 치료 필요. 심장·신장 합병증 정기 모니터링.</p>`},
+
+  'noonan':{ title:'Noonan 증후군', body:`
+    <p>RAS–MAPK 신호경로 유전자(주로 PTPN11) 돌연변이로 생기는 상염색체 우성 질환이에요. Turner 증후군과 겉모습이 비슷하지만, <b>남녀 모두</b> 생기고 염색체는 정상(46,XY 또는 46,XX)이에요. 약 2,000명당 1명이에요.</p>
+    <table><tr><th>항목</th><th>Turner (45,X)</th><th>Noonan</th></tr>
+    <tr><td>성별</td><td>여자만</td><td>남아+여아</td></tr>
+    <tr><td>염색체</td><td>45,X (이상)</td><td>정상 (유전자 돌연변이)</td></tr>
+    <tr><td>심장</td><td>대동맥 축착</td><td>폐동맥판 협착 (가장 흔함)</td></tr>
+    <tr><td>지능</td><td>대부분 정상</td><td>경도 지적 장애 가능</td></tr>
+    <tr><td>공통</td><td colspan="2">물갈퀴 목, 낮은 귀, 아래로 처진 눈, 작은 키</td></tr></table>`},
+
+  'erb':{ title:'Erb 마비 (Erb-Duchenne Palsy)', body:`
+    <p>분만 중 어깨가 끼거나(어깨 난산), 겸자·흡입 분만 시 목이 과도하게 당겨지면서 상완신경총 상부(C5–C6)가 손상돼요. 신생아 분만 손상 중 가장 흔해요.</p>
+    <p><b>특징적 자세 — Waiter's Tip:</b> 팔이 안쪽으로 돌아가고(내회전), 팔꿈치가 펴지며(신전), 손목이 아래로 굽혀지는 자세예요. 마치 웨이터가 팁을 받으려고 손목을 굽히는 모습이에요.</p>
+    <table><tr><th>분류</th><th>분절</th><th>기전</th><th>마비 부위</th></tr>
+    <tr><td>Erb 마비</td><td>C5–C6</td><td>어깨 과신전, 어깨 난산</td><td>어깨·팔꿈치 근육</td></tr>
+    <tr><td>Klumpke 마비</td><td>C7–T1</td><td>팔 과신전 (둔위 분만)</td><td>손·손가락 근육 (Claw hand)</td></tr></table>
+    <p><b>Moro 반사와의 관계:</b> Moro 반사 시 한쪽만 반응이 없으면 그 쪽의 상완신경총 손상(Erb 마비)을 의심해요.</p>`},
+
+  /* ─── 본문 빈출 용어 추가 ─── */
+  'fontanelle':{ title:'숫구멍 (천문, Fontanelle) · 봉합', body:`
+    <p>아기 머리뼈는 여러 조각으로 나뉘어 있고, 그 사이를 결합조직이 메우고 있어요. 뼈와 뼈가 만나는 선을 봉합(suture), 여러 봉합이 만나는 넓은 틈을 숫구멍(천문)이라고 해요. 출산 시 머리뼈가 겹쳐 좁아질 수 있게 하고, 출생 후 빠른 뇌 성장을 허용해요.</p>
+    <table><tr><th>천문</th><th>위치</th><th>닫히는 시기</th></tr>
+    <tr><td>대천문 (앞)</td><td>이마-정수리 사이 마름모꼴</td><td>생후 9~18개월</td></tr>
+    <tr><td>소천문 (뒤)</td><td>정수리-뒤통수 사이 삼각형</td><td>생후 1~2개월</td></tr></table>
+    <p><b>만져서 무엇을 보나:</b> 아기를 앉히고 울지 않을 때 평평한지 봐요.</p>
+    <table><tr><th>소견</th><th>의미</th></tr>
+    <tr><td>팽창(불룩)</td><td>두개내압 상승 — 수막염, 수두증, 출혈</td></tr>
+    <tr><td>함몰(꺼짐)</td><td>탈수</td></tr>
+    <tr><td>너무 늦게 닫힘</td><td>갑상선저하증, 구루병, 수두증, 다운증후군</td></tr>
+    <tr><td>너무 빨리 닫힘</td><td>두개골유합증(소두증 위험)</td></tr></table>`},
+  'lymphnode':{ title:'림프절 (Lymph Node) — 정상 촉지 범위', body:`
+    <p>림프절은 면역 세포가 모인 콩알 모양 조직이에요. 소아는 면역계가 활발해서 정상이라도 작은 림프절이 만져져요. 어디까지가 정상인지 아는 게 중요해요.</p>
+    <table><tr><th>부위</th><th>정상 촉지 한계</th></tr>
+    <tr><td>목·겨드랑이</td><td>1 cm 이하</td></tr>
+    <tr><td>사타구니</td><td>1.5 cm 이하</td></tr>
+    <tr><td>활차상(팔꿈치)·쇄골상</td><td>만져지면 항상 비정상</td></tr></table>
+    <p><b>걱정스러운 림프절(red flag):</b> 2 cm 이상으로 큼, 단단하고 고정됨(주변에 들러붙음), 통증 없음, 점점 커짐, 쇄골 위에 있음. 이런 경우 림프종·백혈병·결핵·전이암을 의심해요.</p>
+    <p><b>양성 시사 소견:</b> 말랑하고 잘 움직이며 누르면 아픈(압통) 림프절은 대개 감염에 대한 반응성 비대예요.</p>`},
+  'cryptorchidism':{ title:'잠복고환 (미하강고환, Cryptorchidism)', body:`
+    <p>고환이 음낭까지 내려오지 않고 복강이나 서혜부에 머문 상태예요. 태아기에 고환은 배 속에서 만들어져 출생 무렵 음낭으로 내려오는데, 이 과정이 덜 끝난 거예요. 만삭아 약 3%, 미숙아에서 더 흔해요.</p>
+    <table><tr><th>시기</th><th>경과·처치</th></tr>
+    <tr><td>생후 3~6개월</td><td>대부분 저절로 내려옴 (기다림)</td></tr>
+    <tr><td>돌(12개월)까지 안 내려옴</td><td>수술(고환고정술, orchidopexy) 필요</td></tr></table>
+    <p><b>왜 치료하나:</b> 복강은 음낭보다 따뜻해서 고환 기능이 손상돼요. 방치하면 ① 불임 위험 ② 고환암 위험 증가 ③ 비틀림·탈장 동반.</p>
+    <p><b>감별 — 퇴축고환(retractile):</b> 고환거근반사가 강해 일시적으로 올라간 것은 손으로 음낭까지 끌어내려지면 정상이에요. 잠복고환은 끌어내려지지 않아요.</p>`},
+  'jaundice':{ title:'황달 (Jaundice) — 신생아 중심', body:`
+    <p>빌리루빈(적혈구가 분해될 때 나오는 노란 색소)이 혈중에 쌓여 피부·공막(흰자위)이 노래지는 거예요. 신생아는 적혈구 수명이 짧고 간 대사가 미숙해 매우 흔해요.</p>
+    <table><tr><th>구분</th><th>생리적 황달</th><th>병적 황달</th></tr>
+    <tr><td>발생 시점</td><td>생후 2~3일 시작</td><td>생후 24시간 이내 시작</td></tr>
+    <tr><td>최고점</td><td>생후 3~5일</td><td>빠르게 상승, 높은 수치</td></tr>
+    <tr><td>원인</td><td>정상 미숙</td><td>용혈(ABO/Rh 부적합), 감염, 담도폐쇄</td></tr></table>
+    <p><b>진행 방향(Kramer):</b> 황달은 머리→얼굴→몸통→팔다리→손발바닥 순으로 내려가요. 손발바닥까지 노라면 수치가 매우 높은 거예요.</p>
+    <p><b>핵황달(kernicterus):</b> 빌리루빈이 너무 높으면 뇌에 침착해 영구 신경 손상을 일으켜요. 그래서 광선치료·교환수혈로 적극 낮춰요. 직접빌리루빈이 높은 황달(담도폐쇄증)은 2주 이상 지속되면 반드시 검사해요.</p>`},
+  'strabismus':{ title:'사시 (Strabismus) — 빛반사·가림검사', body:`
+    <p>두 눈이 같은 방향을 향하지 못하는 상태예요. 한쪽 눈이 안/밖/위/아래로 치우쳐요. 생후 6개월까지는 가끔 어긋나도 괜찮지만, 그 후에도 지속되면 약시(amblyopia)로 시력이 영구 저하될 수 있어 조기 발견이 중요해요.</p>
+    <table><tr><th>검사</th><th>방법</th><th>양성</th></tr>
+    <tr><td>각막 빛반사(Hirschberg)</td><td>정면에서 펜라이트를 비춤</td><td>두 눈 각막의 빛 반사점이 비대칭</td></tr>
+    <tr><td>가림검사(Cover test)</td><td>한 눈을 가렸다 떼며 다른 눈 움직임 관찰</td><td>가림 풀 때 눈이 정렬 위해 움직임</td></tr></table>
+    <table><tr><th>방향</th><th>이름</th></tr>
+    <tr><td>안쪽으로</td><td>내사시(Esotropia)</td></tr>
+    <tr><td>바깥쪽으로</td><td>외사시(Exotropia)</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">가성내사시(epicanthal fold로 사시처럼 보임)는 빛반사가 정상이라 감별돼요.</p>`},
+  'hernia':{ title:'서혜부 탈장 (Inguinal Hernia)', body:`
+    <p>장이나 복강 내용물이 약한 서혜부(사타구니) 통로를 통해 빠져나와 불룩해지는 거예요. 소아에서는 대부분 간접 탈장(태아기 통로가 안 닫혀서 생김)이에요. 미숙아·남아에서 흔해요.</p>
+    <p><b>진찰:</b> 아이가 울거나 힘줄 때 사타구니~음낭이 불룩해져요. 누르면 들어가요(환납). 음낭수종과 감별이 중요해요.</p>
+    <table><tr><th>구분</th><th>탈장</th><th>음낭수종</th></tr>
+    <tr><td>투조시험</td><td>음성(장이 막음)</td><td>양성(빛 통과)</td></tr>
+    <tr><td>내용물</td><td>장(만지면 꾸르륵)</td><td>액체</td></tr></table>
+    <p><b>응급 — 감돈(incarceration):</b> 빠져나온 장이 끼어 안 들어가고, 단단하고 아프며 아이가 토하고 보채면 응급이에요. 혈류가 막히면(교액, strangulation) 장이 괴사하므로 즉시 수술해야 해요.</p>`},
+  'meningitis':{ title:'수막염 (Meningitis)', body:`
+    <p>뇌와 척수를 싸는 막(수막)에 생긴 염증이에요. 세균성은 빠르게 악화되는 응급, 바이러스성은 비교적 경과가 순해요. 소아 응급에서 절대 놓치면 안 되는 병이에요.</p>
+    <table><tr><th>나이</th><th>증상</th></tr>
+    <tr><td>신생아·영아</td><td>비특이적 — 잘 안 먹음, 처짐, 보챔, 천문 팽창, 고열 또는 저체온</td></tr>
+    <tr><td>유아·소아</td><td>고열, 두통, 구토, 목 강직, 수막자극징후(Kernig·Brudzinski)</td></tr></table>
+    <p><b>진단:</b> 의심되면 즉시 요추천자(LP)로 뇌척수액을 검사해요. 수막자극징후는 민감도가 낮아 음성이어도 배제 못 해요.</p>
+    <p><b>점상출혈(petechiae) 동반:</b> 누르면 안 없어지는 자주색 반점이 발열과 함께 나타나면 수막알균(meningococcus) 패혈증을 의심하는 초응급 신호예요.</p>`},
+  'hydrocephalus':{ title:'수두증 (Hydrocephalus)', body:`
+    <p>뇌척수액(CSF)이 뇌실에 과다하게 고여 뇌실이 커지고 두개내압이 오르는 상태예요. CSF가 만들어지는 양과 흡수·순환의 균형이 깨져 생겨요.</p>
+    <table><tr><th>유형</th><th>기전</th></tr>
+    <tr><td>비교통성(폐쇄성)</td><td>뇌실 사이 통로 막힘(중뇌수도 협착 등)</td></tr>
+    <tr><td>교통성</td><td>흡수 장애(출혈·감염 후)</td></tr></table>
+    <p><b>영아 소견:</b> 머리둘레가 비정상적으로 빠르게 커짐, 천문 팽창, 봉합 벌어짐, 두피 정맥 확장, 해 지는 눈 징후(sunset eyes — 눈이 아래로 몰림).</p>
+    <p><b>치료:</b> 뇌실복강단락술(VP shunt)로 CSF를 복강으로 빼줘요. 머리둘레 추적이 조기 발견의 핵심이에요.</p>`},
+  'thyroid':{ title:'갑상선 (Thyroid Gland)', body:`
+    <p>목 앞 기관 양옆에 나비 모양으로 붙은 내분비 기관이에요. 갑상선호르몬은 신진대사·성장·뇌 발달에 필수예요. 침을 삼킬 때 위아래로 움직이는 것으로 갑상선 종괴를 확인해요(삼킴 시 같이 올라감).</p>
+    <table><tr><th>상태</th><th>소아에서 의미</th></tr>
+    <tr><td>선천성 갑상선저하증</td><td>치료 안 하면 지능 장애(크레틴병). 신생아 선별검사 필수. 황달 지속·변비·처짐</td></tr>
+    <tr><td>갑상선기능항진(그레이브스)</td><td>빈맥, 체중감소, 안구돌출, 갑상선종</td></tr>
+    <tr><td>갑상선종(goiter)</td><td>요오드 결핍 또는 자가면역(하시모토)</td></tr></table>
+    <p><b>촉진:</b> 환자 뒤에서 양손 손가락으로 기관 양옆을 부드럽게 만지며 침을 삼키게 해요. 결절·비대·압통을 봐요.</p>`},
+  'cyanosis':{ title:'청색증 (Cyanosis)', body:`
+    <p>혈중 산소가 부족해 피부·입술이 푸르스름해지는 거예요. 환원혈색소(산소를 못 실은 헤모글로빈)가 5 g/dL 이상일 때 보여요.</p>
+    <table><tr><th>유형</th><th>부위</th><th>의미</th></tr>
+    <tr><td>중심성(central)</td><td>입술·혀·점막</td><td>심폐 문제 — 선천 심장병(청색증형), 폐질환. 응급</td></tr>
+    <tr><td>말초성(peripheral)</td><td>손발·손톱만</td><td>추위·말초혈류 저하. 대개 양성</td></tr></table>
+    <p><b>말단청색증(acrocyanosis):</b> 신생아의 손발만 푸른 것은 생후 24~48시간 정상 변이예요. 혀·입술이 푸르면 항상 비정상이에요.</p>
+    <p><b>청색증형 선천 심질환(5T):</b> Tetralogy of Fallot, Transposition, Truncus, TAPVR, Tricuspid atresia — 산소포화도 측정과 과산소검사로 감별해요.</p>`},
+  'torticollis':{ title:'사경 (Torticollis)', body:`
+    <p>한쪽 흉쇄유돌근(목 옆 큰 근육)이 짧아지거나 뭉쳐서 고개가 한쪽으로 기울고 반대로 돌아간 상태예요. 신생아에서 가장 흔한 건 근육성 사경이에요.</p>
+    <p><b>전형적 자세:</b> 머리는 짧아진 근육 쪽으로 기울고, 턱은 반대쪽을 향해요. 근육에 단단한 멍울(섬유성 종괴)이 만져지기도 해요(생후 2~4주).</p>
+    <p><b>치료:</b> 대부분 스트레칭 물리치료로 좋아져요. 방치하면 머리·얼굴이 비대칭으로 자라요(사두증). DDH(고관절 이형성)와 자주 동반되니 함께 확인해요.</p>
+    <p style="font-size:12px;color:var(--dim)">갑자기 생긴 사경 + 발열은 인두후농양·경부감염을, 신경학적 이상 동반 시 후두와 종양을 의심해요.</p>`},
+  'intussusception':{ title:'장중첩증 (Intussusception)', body:`
+    <p>장의 한 부분이 바로 아래 장 속으로 망원경처럼 말려 들어가 막히는 거예요. 생후 6개월~2세에 가장 흔하고, 소아 장폐쇄의 흔한 원인이에요.</p>
+    <table><tr><th>3대 증상</th><th>내용</th></tr>
+    <tr><td>발작성 복통</td><td>갑자기 자지러지게 울다가 멀쩡해짐을 반복(15~20분 주기)</td></tr>
+    <tr><td>딸기잼 변</td><td>점액+혈액이 섞인 적색 점액혈변(currant jelly stool)</td></tr>
+    <tr><td>복부 종괴</td><td>우상복부에 소시지 모양 덩어리(sausage-shaped mass)</td></tr></table>
+    <p><b>진단·치료:</b> 초음파에서 표적 모양(target sign)이 보여요. 공기 또는 조영제 관장(air/contrast enema)으로 밀어 넣어 정복하는 게 진단이자 치료예요. 늦으면 장이 괴사해 수술해야 해요.</p>`},
+  'leukocoria':{ title:'백색동공 (Leukocoria) · 적색반사', body:`
+    <p>정상 눈에 빛을 비추면 망막이 비쳐 동공이 붉게(적색반사, red reflex) 보여요. 사진 찍을 때 눈이 빨갛게 나오는 그 현상이에요. 이 반사가 흰색·노란색으로 보이면 백색동공이라 하고, 뒤쪽에 뭔가 빛을 막고 있다는 신호예요.</p>
+    <table><tr><th>원인</th><th>내용</th></tr>
+    <tr><td>망막모세포종(Retinoblastoma)</td><td>소아 눈의 악성 종양. 놓치면 생명 위협. 가장 중요한 감별</td></tr>
+    <tr><td>선천 백내장</td><td>수정체 혼탁. 조기 수술 안 하면 약시</td></tr>
+    <tr><td>미숙아망막병증·망막박리</td><td>망막 이상</td></tr></table>
+    <p><b>검사:</b> 어두운 방에서 검안경을 양 눈에 동시에 비춰 적색반사가 좌우 대칭인지 봐요(Brückner test). 한쪽이 희거나 좌우가 다르면 즉시 안과 의뢰. 신생아 진찰의 필수 항목이에요.</p>`},
+  'fremitus':{ title:'성음진탕 (Tactile Fremitus)', body:`
+    <p>환자가 말할 때 생기는 목소리 진동이 가슴벽으로 전달되는 것을 손바닥으로 느끼는 진찰이에요. 폐와 흉막의 상태를 간접적으로 알 수 있어요.</p>
+    <p><b>방법:</b> 양 손바닥(또는 손날)을 환자 등의 좌우 대칭 위치에 대고, "이~" 또는 숫자를 반복해 말하게 하며 진동의 좌우 차이를 비교해요.</p>
+    <table><tr><th>소견</th><th>의미</th></tr>
+    <tr><td>증가</td><td>폐 실질이 단단해짐 — 폐렴(경화), 무기폐</td></tr>
+    <tr><td>감소·소실</td><td>공기·액체가 전달을 막음 — 흉수, 기흉, 심한 천식</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">진동은 단단한 조직에서 더 잘 전달돼요. 그래서 폐렴은 증가, 흉수·기흉은 감소해요.</p>`},
+  'caput':{ title:'산류 vs 두혈종 (Caput vs Cephalohematoma)', body:`
+    <p>분만 시 머리에 가해진 압력으로 두피에 생기는 부종·출혈이에요. 둘을 감별하는 핵심은 봉합선을 넘느냐예요.</p>
+    <table><tr><th>구분</th><th>산류(Caput succedaneum)</th><th>두혈종(Cephalohematoma)</th></tr>
+    <tr><td>층</td><td>두피(피부밑) 부종</td><td>골막 아래 출혈</td></tr>
+    <tr><td>봉합선</td><td>넘음 (경계 불명확)</td><td>못 넘음 (한 뼈 안에 국한)</td></tr>
+    <tr><td>출현·소실</td><td>출생 직후, 며칠 내 소실</td><td>몇 시간~며칠 후 커짐, 수주~수개월</td></tr>
+    <tr><td>합병증</td><td>거의 없음</td><td>황달(혈액 흡수), 드물게 석회화</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">더 깊은 모상건막하출혈(subgaleal)은 봉합을 넘고 출혈량이 많아 위험해요(쇼크 가능). 빠르게 커지는 머리 부종은 주의.</p>`},
+
+  /* ─── 레퍼런스 표 (공부 화면에서도 열림) ─── */
+  'vitalsign':{ title:'연령별 활력징후 표준치', body:`
+    <p>활력징후(V/S)는 혈압·호흡·맥박·체온이에요. 어릴수록 대사가 빨라 호흡·맥박이 빠르고 혈압은 낮아요. 그래서 나이별 정상 범위를 반드시 외워야 해요.</p>
+    <table><tr><th>나이</th><th>호흡(1분)</th><th>맥박(1분)</th><th>수축기 혈압</th></tr>
+    <tr><td>신생아</td><td>40~60</td><td>100~160 (약 140)</td><td>60~70</td></tr>
+    <tr><td>영아(돌)</td><td>24~30 (약 28)</td><td>100~150 (약 100)</td><td>80~95</td></tr>
+    <tr><td>유아(2~3세)</td><td>20~28 (약 25)</td><td>80~130 (약 85~100)</td><td>90~105</td></tr>
+    <tr><td>학령기(6~12세)</td><td>18~25</td><td>70~110</td><td>95~110</td></tr>
+    <tr><td>청소년</td><td>12~20</td><td>60~100</td><td>110~120</td></tr></table>
+    <p><b>두 살 기준 정상:</b> 호흡 26회, 맥박 90회, 혈압 90/60 mmHg.</p>
+    <p><b>혈압 암산법:</b> 수축기 ≈ 90 + (나이 × 2). 저혈압 하한 ≈ 70 + (나이 × 2). 두 살은 수축기 약 94, 저혈압 경계 약 74.</p>
+    <p style="font-size:12px;color:var(--dim)">체온은 정확도 순으로 항문 &gt; 입 &gt; 겨드랑이. 항문이 겨드랑이보다 0.6~1℃ 높아요. 발열 기준은 항문 38℃ 이상.</p>`},
+  'growth':{ title:'연령별 성장 표준치 · 성장곡선', body:`
+    <p>키·몸무게·머리둘레를 재서 성장곡선(또래 평균 그래프)에 점을 찍어 비교해요. 한 번의 값보다 자기 곡선을 따라 꾸준히 크는지가 더 중요해요.</p>
+    <table><tr><th></th><th>출생</th><th>돌</th><th>2세</th><th>4세</th></tr>
+    <tr><td>몸무게(kg)</td><td>3.3</td><td>9.9</td><td>12.4</td><td>16.2</td></tr>
+    <tr><td>키(cm)</td><td>50</td><td>77</td><td>87</td><td>102</td></tr>
+    <tr><td>머리둘레(cm)</td><td>34</td><td>46</td><td>48</td><td>50</td></tr></table>
+    <p><b>암산법:</b> 몸무게는 출생 3.3 kg → 돌에 3배(약 10 kg) → 2세에 4배(약 12 kg). 키는 돌에 약 75 cm, 4세에 약 100 cm(출생의 2배).</p>
+    <p><b>백분위수(percentile):</b> 같은 또래 100명 중 몇 등인지예요. 3등~97등(3rd~97th) 사이면 정상이에요.</p>
+    <table><tr><th>소견</th><th>의미</th></tr>
+    <tr><td>3rd percentile 미만</td><td>저신장·저체중. 성장부진(FTT) 평가</td></tr>
+    <tr><td>곡선이 갑자기 꺾여 떨어짐</td><td>가장 중요한 경고. 만성질환·영양·내분비 평가</td></tr>
+    <tr><td>머리둘레 급증/정지</td><td>수두증 / 소두증</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">2세까지 머리둘레가 가슴둘레보다 커요. 2세 미만은 누워서, 2세 이상은 서서 키를 재요.</p>`},
+  'milestone':{ title:'발달 이정표 (Developmental Milestones)', body:`
+    <p>나이별로 할 수 있어야 하는 대운동·미세운동·언어·사회성 기준이에요. 늦으면 발달지연을, 되던 게 안 되면 퇴행(가장 위험)을 의심해요.</p>
+    <table><tr><th>나이</th><th>큰 움직임</th><th>손·말·사회성</th></tr>
+    <tr><td>2개월</td><td>엎드려 고개 듦</td><td>사회적 미소</td></tr>
+    <tr><td>4개월</td><td>목 가눔, 뒤집기 시작</td><td>소리 내어 웃음, 손 모음</td></tr>
+    <tr><td>6개월</td><td>뒤집기 완성, 받쳐 앉기</td><td>옹알이, 낯가림 시작</td></tr>
+    <tr><td>9개월</td><td>혼자 앉기, 기기</td><td>까꿍, 엄지·검지 집기</td></tr>
+    <tr><td>돌</td><td>잡고 서기, 첫걸음</td><td>첫 단어 1~3개, 빠이빠이</td></tr>
+    <tr><td>18개월</td><td>혼자 걷기, 계단 기어오름</td><td>여러 단어, 신체 부위 가리킴</td></tr>
+    <tr><td><b>2세</b></td><td><b>뛰기, 두 발 모아 계단, 공 차기</b></td><td><b>두 단어 조합, 단어 약 50개</b></td></tr>
+    <tr><td>3세</td><td>세발자전거, 한 발 잠깐</td><td>세 단어 문장, 이름·나이</td></tr>
+    <tr><td>4세</td><td>한 발 깡충, 계단 번갈아</td><td>가위질, 사람 그림</td></tr></table>
+    <p><b>적신호(red flag):</b> 6개월에 목 못 가눔 · 돌에 못 일어섬 · 18개월에 단어 0개 또는 못 걸음 · 2세에 두 단어 조합 안 됨 · <b>무엇보다 퇴행</b>.</p>`},
+  'primitive':{ title:'원시반사 (Primitive Reflexes)', body:`
+    <p>아기 때만 있다가 뇌가 성숙하며 사라지는 반사예요. 너무 오래 남으면 중추신경 이상, 제때 안 나오거나 비대칭이면 신경·근육 손상을 의심해요.</p>
+    <table><tr><th>반사</th><th>사라지는 때</th><th>이상하면</th></tr>
+    <tr><td>모로반사(놀라 팔 벌림)</td><td>4~6개월</td><td>오래 남으면 뇌 이상 / 한쪽만 없으면 빗장뼈 골절·팔 신경 손상</td></tr>
+    <tr><td>손바닥 쥐기(palmar)</td><td>5~6개월</td><td>오래 남으면 중추신경 이상</td></tr>
+    <tr><td>먹이찾기·빨기(rooting)</td><td>4개월쯤</td><td>—</td></tr>
+    <tr><td>걸음마반사(stepping)</td><td>2개월</td><td>—</td></tr>
+    <tr><td>비대칭긴장목반사(ATNR)</td><td>4~6개월</td><td>오래 남으면 뇌성마비 의심</td></tr>
+    <tr><td>낙하산반사(parachute)</td><td>9개월에 생겨 평생 유지</td><td>9개월 지나도 없으면 이상</td></tr></table>
+    <p style="font-size:12px;color:var(--dim)">낙하산반사는 유일하게 '생겨서 유지되는' 보호반사예요. 나머지는 '있다가 사라지는' 원시반사예요.</p>`},
+};
+
+/* ── 자동 용어 링크 ── */
+const TERM_ALIASES=[
+  ['tanner', /Tanner|태너|성성숙도/g],
+  ['dtr', /\bDTR\b|심부건반사/g],
+  ['kernig', /Kernig|커니그/g],
+  ['brudzinski', /Brudzinski|브루진스키/g],
+  ['babinski', /Babinski|바빈스키/g],
+  ['moro', /Moro\s*반사|모로\s*반사|모로반사/g],
+  ['korotkoff', /Korotkoff|코로트코프/g],
+  ['chvostek', /Chvostek|크보스텍/g],
+  ['ortolani', /Ortolani|Barlow|Galeazzi|오르톨라니|바로우|갈레아찌/g],
+  ['ddh', /\bDDH\b|발달성 고관절 이형성/g],
+  ['asd-vsd-pda', /\bASD\b|\bVSD\b|\bPDA\b|대혈관전위|팔로네징후|\bTOF\b/g],
+  ['crt', /\bCRT\b|모세혈관 재충혈/g],
+  ['cvat', /\bCVAT\b|늑골척추각/g],
+  ['neckstiffness', /경부강직|Nuchal rigidity|목 강직|목이 뻣뻣/g],
+  ['cn', /뇌신경 12개|뇌신경 ?12/g],
+  ['clonus', /클로누스|clonus/gi],
+  ['cremasteric', /고환거근반사|cremasteric/gi],
+  ['hydrocele', /음낭수종/g],
+  ['turner', /Turner\s*증후군|터너\s*증후군|터너증후군|터너/g],
+  ['noonan', /Noonan\s*증후군|누난\s*증후군/g],
+  ['erb', /Erb\s*마비|에르브\s*마비|상완신경총|빗장뼈 골절/g],
+  /* ── 본문 빈출 용어 ── */
+  ['fontanelle', /숫구멍|천문|봉합/g],
+  ['lymphnode', /림프절/g],
+  ['cryptorchidism', /잠복고환|미하강고환/g],
+  ['jaundice', /황달/g],
+  ['strabismus', /사시/g],
+  ['hernia', /서혜부 ?탈장|탈장/g],
+  ['meningitis', /수막염|뇌수막염/g],
+  ['hydrocephalus', /수두증/g],
+  ['thyroid', /갑상선|갑상샘/g],
+  ['cyanosis', /청색증|청색증형/g],
+  ['torticollis', /사경/g],
+  ['intussusception', /장중첩증/g],
+  ['leukocoria', /백색동공|적색반사/g],
+  ['fremitus', /성음진탕/g],
+  ['caput', /산류|두혈종|모상건막하/g],
+  /* ── 레퍼런스 표 ── */
+  ['vitalsign', /활력징후|나이별 정상|연령별 활력|정상 수치/g],
+  ['growth', /성장곡선|성장 곡선|백분위수|percentile|성장부진|\bFTT\b/gi],
+  ['milestone', /발달 ?이정표|발달지연/g],
+  ['primitive', /원시반사|낙하산반사|걸음마반사/g],
+];
+function autoLinkTerms(node){
+  node.childNodes.forEach(child=>{
+    if(child.nodeType===3){
+      let t=child.textContent, changed=false, r=t;
+      TERM_ALIASES.forEach(([key,pat])=>{
+        pat.lastIndex=0;
+        if(pat.test(r)){
+          pat.lastIndex=0;
+          r=r.replace(pat,m=>{changed=true;return`<span class="term" data-key="${key}">${m}</span>`;});
+        }
+      });
+      if(changed){const s=document.createElement('span');s.innerHTML=r;child.parentNode.replaceChild(s,child);}
+    } else if(child.nodeType===1&&!child.classList.contains('term')&&child.tagName!=='SCRIPT'&&child.tagName!=='STYLE'){
+      autoLinkTerms(child);
+    }
+  });
+}
+document.querySelectorAll('.step .body').forEach(autoLinkTerms);
+
+function showKPop(key){
+  const t=TERMS[key.toLowerCase().replace(/[^a-z0-9\-]/g,'').replace(/-+/g,'-')];
+  if(!t)return;
+  document.getElementById('kpop-title').textContent=t.title;
+  document.getElementById('kpop-body').innerHTML=t.body;
+  document.getElementById('kpop').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeKPop(){
+  document.getElementById('kpop').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+document.getElementById('kpop-close').onclick=closeKPop;
+document.getElementById('overlay').onclick=closeKPop;
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.term');
+  if(t)showKPop(t.dataset.key||t.textContent);
+});
+</script>
+</body>
+</html>
